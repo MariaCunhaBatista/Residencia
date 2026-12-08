@@ -122,7 +122,7 @@ p,h1,h2,h3{margin:0}p{text-wrap:pretty}h1{font-family:"Manrope",system-ui,sans-s
     <div class="topo-d">
       <div class="acoes-t">
       <button class="ib" type="button" id="btnTema" aria-label="Ativar modo escuro" title="Modo escuro"><svg class="ic"><use href="#i-lua"/></svg></button>
-      <button class="ib" type="button" data-ir="consulta" aria-label="Consultar protocolo" id="btnBusca"><svg class="ic"><use href="#i-busca"/></svg></button>
+
       <div class="drop-w" id="sinoW">
         <button class="ib" type="button" id="btnSino" aria-label="Avisos" aria-expanded="false" aria-controls="pop"><svg class="ic"><use href="#i-sino"/></svg><span class="dot" id="sinoDot" hidden></span></button>
         <div class="pop" id="pop" hidden></div>
@@ -228,7 +228,6 @@ p,h1,h2,h3{margin:0}p{text-wrap:pretty}h1{font-family:"Manrope",system-ui,sans-s
 <section class="tela" id="t-painel">
   <nav class="subnav" aria-label="Início">
     <a href="#inicio" data-p="inicio">Ao vivo</a>
-    <a href="#recentes" data-p="recentes">Recentes</a>
     <a href="#pendencias" data-p="pendencias">Pendências <span class="n" id="nPend">0</span></a>
     <a href="#indicadores" data-p="indicadores">Indicadores</a>
   </nav>
@@ -255,7 +254,7 @@ p,h1,h2,h3{margin:0}p{text-wrap:pretty}h1{font-family:"Manrope",system-ui,sans-s
       </section>
       </dialog>
     <ul class="kpis" aria-label="Números de hoje">
-      <li><a class="kpi" href="#recentes"><span>Recebidos hoje</span><b id="kTot">0</b><svg class="spark" id="kSpark" viewBox="0 0 120 32" preserveAspectRatio="none" aria-hidden="true"></svg></a></li>
+      <li><a class="kpi" href="#setores"><span>Recebidos hoje</span><b id="kTot">0</b><svg class="spark" id="kSpark" viewBox="0 0 120 32" preserveAspectRatio="none" aria-hidden="true"></svg></a></li>
       <li><a class="kpi" href="#setores"><span>Encaminhados</span><b id="kEnc">0</b></a></li>
       <li><a class="kpi" href="#pendencias"><span>Pendentes de documentos</span><b id="kPen">0</b></a></li>
       <li><a class="kpi" href="#pendencias"><span>Em revisão humana</span><b id="kRev">0</b></a></li>
@@ -266,15 +265,10 @@ p,h1,h2,h3{margin:0}p{text-wrap:pretty}h1{font-family:"Manrope",system-ui,sans-s
         <div id="palcoIni"></div>
       </section>
       <section class="bloco apoio" aria-labelledby="ultT">
-        <div class="sec-cab"><h2 id="ultT">Últimos recebidos</h2><a class="link" href="#recentes">Ver todos</a></div>
+        <div class="sec-cab"><h2 id="ultT">Últimos recebidos</h2><a class="link" href="#setores">Ver todos no quadro</a></div>
         <ul class="linhas compacta" id="ultimos"></ul>
       </section>
     </div>
-  </div>
-
-  <div class="painel" id="p-recentes">
-    <div class="cab"><div><h1>Últimos recebidos</h1><p class="sub">Processos recebidos hoje, do mais novo ao mais antigo. Selecione um para abrir o detalhe.</p></div><a class="link" href="#setores">Abrir quadro de setores</a></div>
-    <ul class="linhas" id="recentes"></ul>
   </div>
 
   <div class="painel" id="p-pendencias">
@@ -616,7 +610,7 @@ input[type=range]{padding:0;border:0;background:none;accent-color:var(--pri);hei
     <div id="feedA"></div>
   </div>
   <div class="painel" id="p-regras">
-    <div class="cab"><div><h1>Regras da triagem</h1><p class="sub">As mudanças valem para as próximas triagens desta sessão. Processos já classificados não são reavaliados.</p></div><span class="ficticio">setores e regras de exemplo</span></div>
+    <div class="cab"><div><h1>Regras da triagem</h1><p class="sub">As mudanças valem para as próximas triagens desta sessão. Processos já classificados não são reavaliados.</p><p class="aviso-perfil" id="avisoRegras" hidden>Você está como <b>Servidor</b>: pode consultar as regras, mas só um gestor altera a confiança mínima, o valor e as palavras-chave.</p></div><span class="ficticio">setores e regras de exemplo</span></div>
     <h2 style="margin-bottom:16px">Parâmetros</h2>
     <div class="cfg">
       <div><label class="rot" for="rConf">Confiança mínima para encaminhamento automático</label><output id="oConf" for="rConf">60%</output><input type="range" id="rConf" min="30" max="95" step="5" value="60"><p class="dica">Abaixo disso, o processo vai para revisão humana. O índice mede a parcela das palavras-chave encontradas que aponta para o setor sugerido; não é uma probabilidade de acerto.</p><p class="prev" id="prevConf"></p></div>
@@ -661,8 +655,8 @@ input[type=range]{padding:0;border:0;background:none;accent-color:var(--pri);hei
       <div class="campo"><label class="rot" for="eSenha">Senha</label><div class="senha-w"><input id="eSenha" type="password" autocomplete="current-password"><button class="ib" type="button" data-olho="eSenha" aria-label="Mostrar senha"><svg class="ic"><use href="#i-olho"/></svg></button></div><p class="erro" id="eSenhaErr" hidden></p></div>
       <button class="btn pri" type="submit">Entrar</button>
     </form>
-    <div class="auth-pe"><a class="link" href="#senha">Esqueci a senha</a><span>Não tem conta? <a class="link" href="#cadastro">Cadastrar usuário</a></span></div>
-    <p class="aviso-demo">Protótipo: nada do que você digitar aqui é enviado ou guardado, e a senha não é verificada.</p>
+    <div class="auth-pe"><a class="link" href="#senha">Esqueci a senha</a><span>Contas novas são criadas por um gestor.</span></div>
+    <p class="aviso-demo">Protótipo: nada do que você digitar aqui é enviado ou guardado, e a senha não é verificada. Para testar os perfis, entre com <b>squad8@exemplo.gov.br</b> (Gestor) ou com qualquer outro e-mail (Servidor).</p>
   </div></div>
 </section>
 <section class="tela" id="t-cadastro">
@@ -954,6 +948,15 @@ main .linhas,main .feed-a{background:none!important;border:0!important;border-to
 #formTri{flex:1;display:flex;flex-direction:column}
 #formTri .etp{margin-bottom:40px}
 #formTri .acoes-w{margin-top:auto}
+.aviso-perfil{margin-top:12px;padding:10px 0 10px 14px;border-left:3px solid var(--fis);color:var(--ink2);font-size:14px;max-width:70ch}
+input[type=range]:disabled{opacity:.45;cursor:not-allowed}
+.auth-pe{align-items:center}
+/* entrar centralizado */
+.auth-w{max-width:960px;margin:0 auto;grid-template-columns:minmax(0,1fr) minmax(0,420px);gap:clamp(40px,7vw,112px);align-items:center;min-height:calc(100vh - 180px);padding-bottom:40px}
+.auth-lado{position:static;align-self:center}
+.auth{margin:0}
+@media(max-width:900px){.auth-w{grid-template-columns:minmax(0,1fr);justify-items:center;align-items:start;min-height:0;padding-top:24px}.auth{max-width:440px}}
+#t-cadastro .auth-w{align-items:start;padding-top:8px}#t-cadastro .auth-lado{position:sticky;top:96px;align-self:start}
 </style>
 <div class="toast" id="toast" role="status" aria-live="polite"><svg class="ic"><use href="#i-check"/></svg><span id="toastTxt"></span><button type="button" id="toastDesf" hidden>Desfazer</button></div>
 
@@ -1018,6 +1021,7 @@ const CHEGADAS = [
 const processos = [], auditoria = [], sel = new Set();
 const usuarios = [{nome:"Equipe Squad 8", sigla:"S8", email:"squad8@exemplo.gov.br", perfil:"Gestor", setor:"Todos"}];
 let usuario = usuarios[0];
+const ehGestor = () => !!usuario && usuario.perfil==="Gestor";
 const filtros = {alta:false,pend:false,enc:false,rev:false,concl:false};
 let seq = 1, abertoId = null, animando = false, focoAntes = null, filtroAcao = "", telaAtual = "painel", novoFeed = null, uplAlvo = null, setorRegra = ORDEM[0];
 const $ = id => document.getElementById(id);
@@ -1162,7 +1166,6 @@ function rInicio(){
   $("rzEnc").textContent = cnt("Encaminhado"); $("rzPen").textContent = cnt("Pendente de documentos"); $("rzRev").textContent = cnt("Aguardando revisão humana");
   const ult = processos.at(-1);
   $("ultimo").innerHTML = ult ? `Último a chegar: <b>${esc(ult.titulo)}</b>, protocolo ${esc(ult.numero)}, foi para ${esc(meta(ult).nome)}${ult.setor ? `, com índice de confiança de ${ult.conf}%` : ""}.` : "";
-  $("recentes").innerHTML = processos.slice(-12).reverse().map(p=>linhaProc(p)).join("");
   novoFeed = null;
   const a = atencao(), tot = totalAtencao();
   $("nPend").textContent = tot;
@@ -1178,7 +1181,7 @@ let setorGraf = null, setorPrev;
 function rSitu(){
   const base = setorGraf ? processos.filter(p=>setorGraf==="revisao" ? !p.setor : p.setor===setorGraf) : processos;
   const sts = [["enc","Encaminhados","Encaminhado"],["pend","Pendentes de documentos","Pendente de documentos"],["rev","Em revisão humana","Aguardando revisão humana"]];
-  $("situ").innerHTML = `<button type="button" data-ir="recentes"><span>Recebidos</span><b>${base.length}</b></button>` + sts.map(([f,l,st])=>`<button type="button" data-ir="setores" data-filtro="${f}"><span>${l}</span><b>${base.filter(p=>statusDe(p)===st).length}</b></button>`).join("");
+  $("situ").innerHTML = `<button type="button" data-ir="setores"><span>Recebidos</span><b>${base.length}</b></button>` + sts.map(([f,l,st])=>`<button type="button" data-ir="setores" data-filtro="${f}"><span>${l}</span><b>${base.filter(p=>statusDe(p)===st).length}</b></button>`).join("");
   $("fSetor").innerHTML = [["","Todos"],...COLUNAS.map(([id,m])=>[id,m.curto||m.nome])].map(([id,t])=>`<button type="button" data-fset="${id}" aria-pressed="${(setorGraf||"")===id}">${esc(t)}</button>`).join("");
 }
 function destacar(){
@@ -1550,8 +1553,8 @@ function rRegras(){
   const s = SETORES[setorRegra];
   $("regSetor").innerHTML = `<div class="c-${s.cor}">
     <span class="rot">${pl(s.palavras.length,"palavra-chave","palavras-chave")}</span>
-    <div>${s.palavras.map((w,i)=>rmPend===`${setorRegra}:${i}` ? `<span class="kw-conf" role="group" aria-label="Confirmar remoção">Remover "${esc(w)}" de ${esc(s.nome)}?<button type="button" class="rm-ok" data-rmok="${setorRegra}:${i}">Remover palavra-chave</button><button type="button" data-rmno>Cancelar</button></span>` : `<span class="kw">${esc(w)}<button type="button" data-rm="${setorRegra}:${i}" aria-label="Remover ${esc(w)}">${ico("i-x")}</button></span>`).join("")}</div>
-    <form class="add" data-add="${setorRegra}"><input placeholder="Nova palavra-chave" aria-label="Nova palavra-chave para ${esc(s.nome)}"><button class="btn" type="submit">Adicionar</button></form>
+    <div>${s.palavras.map((w,i)=>rmPend===`${setorRegra}:${i}` ? `<span class="kw-conf" role="group" aria-label="Confirmar remoção">Remover "${esc(w)}" de ${esc(s.nome)}?<button type="button" class="rm-ok" data-rmok="${setorRegra}:${i}">Remover palavra-chave</button><button type="button" data-rmno>Cancelar</button></span>` : `<span class="kw">${esc(w)}${ehGestor() ? `<button type="button" data-rm="${setorRegra}:${i}" aria-label="Remover ${esc(w)}">${ico("i-x")}</button>` : ""}</span>`).join("")}</div>
+    ${!ehGestor() ? "" : `<form class="add" data-add="${setorRegra}"><input placeholder="Nova palavra-chave" aria-label="Nova palavra-chave para ${esc(s.nome)}"><button class="btn" type="submit">Adicionar</button></form>`}
     <div class="sec"><span class="rot">Documentos obrigatórios</span><p class="docs-nota">Lista fixa neste protótipo. A triagem usa estes itens para marcar o que falta.</p><ul class="docs-r">${s.documentos.map(d=>`<li>${esc(d)}</li>`).join("")}</ul></div></div>`;
 }
 function rPrevia(){
@@ -1580,11 +1583,11 @@ $("regSetor").addEventListener("submit", e=>{
   $("regSetor").querySelector(".add input")?.focus();
 });
 let tRegra;
-$("rConf").addEventListener("input", e=>{ cfg.min = e.target.value/100; $("oConf").textContent = e.target.value+"%"; rPrevia(); clearTimeout(tRegra); tRegra = setTimeout(()=>{ log("REGRA",null,`Confiança mínima agora é <b>${e.target.value}%</b>.`); rAud(); },700); });
-$("rValor").addEventListener("input", e=>{ cfg.valor = Number(e.target.value); $("oValor").textContent = brl(cfg.valor); rPrevia(); clearTimeout(tRegra); tRegra = setTimeout(()=>{ log("REGRA",null,`Valor de prioridade agora é <b>${brl(cfg.valor)}</b>.`); rAud(); },700); });
+$("rConf").addEventListener("input", e=>{ if (!ehGestor()) return; cfg.min = e.target.value/100; $("oConf").textContent = e.target.value+"%"; rPrevia(); clearTimeout(tRegra); tRegra = setTimeout(()=>{ log("REGRA",null,`Confiança mínima agora é <b>${e.target.value}%</b>.`); rAud(); },700); });
+$("rValor").addEventListener("input", e=>{ if (!ehGestor()) return; cfg.valor = Number(e.target.value); $("oValor").textContent = brl(cfg.valor); rPrevia(); clearTimeout(tRegra); tRegra = setTimeout(()=>{ log("REGRA",null,`Valor de prioridade agora é <b>${brl(cfg.valor)}</b>.`); rAud(); },700); });
 
 /* ================= Conta: entrar, cadastrar, esqueci a senha ================= */
-const PUBLICAS = ["entrar","cadastro","senha","consulta"];
+const PUBLICAS = ["entrar","senha","consulta"];
 function rConta(){
   const b = $("btnConta");
   $("avConta").innerHTML = usuario ? esc(usuario.sigla || iniciais(usuario.nome)) : ico("i-pessoa");
@@ -1595,14 +1598,16 @@ function rConta(){
   b.setAttribute("aria-label", usuario ? `Conta de ${usuario.nome}` : "Entrar");
   $("popConta").innerHTML = usuario
     ? `<div class="pop-u"><b>${esc(usuario.nome)}</b><span>${esc(usuario.perfil)}</span><span>${esc(usuario.email)}</span></div>
-       <a class="pop-i" href="#cadastro">${ico("i-pessoa-mais")}Cadastrar usuário</a>
+       ${ehGestor() ? `<a class="pop-i" href="#cadastro">${ico("i-pessoa-mais")}Cadastrar usuário</a>` : ""}
        <a class="pop-i" href="#senha">${ico("i-chave")}Esqueci a senha</a>
        <a class="pop-i" href="#entrar">${ico("i-entrar")}Entrar com outra conta</a>
        <button class="pop-i" type="button" id="btnSair">${ico("i-sair")}Sair</button>`
     : `<a class="pop-i" href="#entrar">${ico("i-entrar")}Entrar</a>
-       <a class="pop-i" href="#cadastro">${ico("i-pessoa-mais")}Cadastrar usuário</a>
        <a class="pop-i" href="#senha">${ico("i-chave")}Esqueci a senha</a>`;
   $("nav").hidden = !usuario; $("sinoW").hidden = !usuario;
+  const g = ehGestor();
+  $("rConf").disabled = !g; $("rValor").disabled = !g; $("avisoRegras").hidden = !usuario || g;
+  rRegras();
 }
 function fecharPops(){ ["pop","popConta"].forEach(id=>$(id).hidden = true); $("btnSino").setAttribute("aria-expanded","false"); $("btnConta").setAttribute("aria-expanded","false"); }
 $("btnConta").addEventListener("click", e=>{ e.stopPropagation(); const ab = $("popConta").hidden; fecharPops(); $("popConta").hidden = !ab; $("btnConta").setAttribute("aria-expanded", ab); });
@@ -1736,7 +1741,7 @@ function avisar(m, desfazer){
 }
 $("toastDesf").addEventListener("click", ()=>{ const f = desfazerAtual; desfazerAtual = null; if (f) f(); });
 
-const ROTAS = {inicio:["painel","inicio"],recentes:["painel","recentes"],pendencias:["painel","pendencias"],indicadores:["painel","indicadores"],triagem:["triagem"],setores:["setores"],consulta:["consulta"],auditoria:["gestao","auditoria"],regras:["gestao","regras"],entrar:["entrar"],cadastro:["cadastro"],senha:["senha"]};
+const ROTAS = {inicio:["painel","inicio"],recentes:["setores"],pendencias:["painel","pendencias"],indicadores:["painel","indicadores"],triagem:["triagem"],setores:["setores"],consulta:["consulta"],auditoria:["gestao","auditoria"],regras:["gestao","regras"],entrar:["entrar"],cadastro:["cadastro"],senha:["senha"]};
 const ENTRA = ".kpis>li,.filtro-a,.cab,.subnav,.bloco,.col,.linhas>li,.linha-f,.barra-q,.etapas-w,.form-w,.auth-lado,.auth,.grupo,.situ button,.trilho,.cons-top,.passos-x";
 let entraT;
 function entrarTela(sec){
@@ -1757,6 +1762,7 @@ function contar(el){
 function rota(){
   let h = location.hash.slice(1); if (!ROTAS[h]) h = "inicio";
   if (!usuario && !PUBLICAS.includes(h)) { location.replace("#entrar"); h = "entrar"; }
+  else if (h==="cadastro" && !ehGestor()) { location.replace("#inicio"); h = "inicio"; setTimeout(()=>avisar("Só gestores cadastram usuários."), 0); }
   const [tela, painel] = ROTAS[h];
   telaAtual = tela;
   ["painel","triagem","setores","consulta","gestao","entrar","cadastro","senha"].forEach(t=>$("t-"+t).classList.toggle("ativa", t===tela));
