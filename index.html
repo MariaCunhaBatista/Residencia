@@ -988,6 +988,27 @@ input[type=range]:disabled{opacity:.45;cursor:not-allowed}
 #quadro .cart .cart-pe{padding-top:12px;margin-top:12px}
 #quadro .cart .cart-dir{flex-wrap:wrap;row-gap:6px}
 #quadro .cart-topo .num{flex-basis:100%}#quadro .cart-topo .pr{margin-left:0}
+/* rodapé do cartão em destaque */
+#quadro .cart .cart-pe{border-top:1px solid var(--linha);gap:10px}
+#quadro .cart-pe .st{padding:4px 10px;border-radius:6px;background:var(--sup2);font-size:13px}
+#quadro .cart-pe .st-enc{background:var(--pri-s)}#quadro .cart-pe .st-rev{background:var(--rev-s)}
+#quadro .cart .cart-dir{font-size:14px;font-weight:800;gap:20px}
+#quadro .cart .cart-conf .an-barra{width:80px;height:7px}
+/* Regras: lista de setores sem caixa */
+.cfg-set .seg-set{background:none;border:0;border-radius:0;padding:0;border-top:1px solid var(--linha);gap:0}
+.cfg-set .seg-set button{border-radius:0;border-bottom:1px solid var(--linha);min-height:44px;padding:0 12px}
+.cfg-set .seg-set button:hover{background:none}
+.cfg-set .seg-set button[aria-pressed=true]{background:none;font-weight:700;box-shadow:inset 2px 0 0 var(--c)}
+/* Regras: centralizada e palavras-chave em grade */
+#p-regras{max-width:1100px;margin-inline:auto}
+#regSetor>div{padding:0 0 24px;margin-bottom:24px;border-bottom:1px solid var(--linha)}
+#regSetor>div:last-child{border-bottom:0;margin-bottom:0}
+#regSetor :has(>.kw){display:grid;grid-template-columns:repeat(auto-fill,minmax(180px,1fr));gap:8px}
+#regSetor :has(>.kw)>:not(.kw){grid-column:1/-1}
+#regSetor .kw{margin:0;justify-content:space-between;min-height:40px}
+#regSetor .add{max-width:none;margin-top:16px}
+@media(max-width:600px){#regSetor :has(>.kw){grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:860px){.cfg-set .seg-set{border-top:0;gap:4px}.cfg-set .seg-set button{border-bottom:0}.cfg-set .seg-set button[aria-pressed=true]{box-shadow:inset 0 -2px 0 var(--c)}}
 </style>
 <div class="toast" id="toast" role="status" aria-live="polite"><svg class="ic"><use href="#i-check"/></svg><span id="toastTxt"></span><button type="button" id="toastDesf" hidden>Desfazer</button></div>
 
