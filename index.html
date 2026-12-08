@@ -236,7 +236,7 @@ p,h1,h2,h3{margin:0}p{text-wrap:pretty}h1{font-family:"Source Serif 4",Georgia,s
     <div class="cab">
       <div><h1 id="h-ini">Processos de hoje</h1><p class="sub" id="iniSub"></p></div>
       <div class="cab-acoes">
-        <button class="btn so-ic" type="button" id="btnResumo" aria-haspopup="dialog" aria-label="Ver resumo de hoje" title="Resumo de hoje"><svg class="ic"><use href="#i-resumo"/></svg></button>
+        <button class="btn so-ic" type="button" id="btnResumo" hidden aria-haspopup="dialog" aria-label="Ver resumo de hoje" title="Resumo de hoje"><svg class="ic"><use href="#i-resumo"/></svg></button>
         <button class="btn" type="button" id="btnVivo" aria-pressed="true"><svg class="ic"><use href="#i-pausa"/></svg><span>Pausar entradas</span></button>
         <button class="btn pri" type="button" data-ir="triagem">Triar processo</button>
       </div>
@@ -253,10 +253,20 @@ p,h1,h2,h3{margin:0}p{text-wrap:pretty}h1{font-family:"Source Serif 4",Georgia,s
         <p class="ultimo" id="ultimo" aria-live="polite"></p>
       </section>
       </dialog>
-    <div class="bento">
+    <ul class="kpis" aria-label="Números de hoje">
+      <li><a class="kpi" href="#recentes"><span>Recebidos hoje</span><b id="kTot">0</b></a></li>
+      <li><a class="kpi" href="#setores"><span>Encaminhados</span><b id="kEnc">0</b></a></li>
+      <li><a class="kpi" href="#pendencias"><span>Pendentes de documentos</span><b id="kPen">0</b></a></li>
+      <li><a class="kpi" href="#pendencias"><span>Em revisão humana</span><b id="kRev">0</b></a></li>
+    </ul>
+    <div class="bento painel-g">
       <section class="bloco mesa" aria-labelledby="mesaT">
         <div class="sec-cab"><h2 id="mesaT">Mesa de protocolo</h2><span class="vivo" id="vivoTag"><i></i><span>Recebendo</span></span></div>
         <div id="palcoIni"></div>
+      </section>
+      <section class="bloco apoio" aria-labelledby="ultT">
+        <div class="sec-cab"><h2 id="ultT">Chegaram por último</h2><a class="link" href="#recentes">Ver todos</a></div>
+        <ul class="linhas compacta" id="ultimos"></ul>
       </section>
     </div>
   </div>
@@ -272,7 +282,9 @@ p,h1,h2,h3{margin:0}p{text-wrap:pretty}h1{font-family:"Source Serif 4",Georgia,s
   </div>
 
   <div class="painel" id="p-indicadores">
-    <div class="cab"><div><h1>Indicadores de hoje</h1><p class="sub">Calculados sobre os processos fictícios desta demonstração.</p></div><div class="situ" id="situ"></div></div>
+    <div class="cab"><div><h1>Indicadores de hoje</h1><p class="sub">Calculados sobre os processos fictícios desta demonstração.</p></div></div>
+    <div class="filtro-a"><span class="rot-f" id="fSetorR">Setor</span><div class="seg-f" id="fSetor" role="group" aria-labelledby="fSetorR"></div></div>
+    <div class="situ kpis-a" id="situ"></div>
     <div class="g-ind">
       <section class="bloco" aria-labelledby="h-graf"><div class="sec-cab"><h2 id="h-graf">Entradas por hora</h2><span class="graf-d"><span class="sub" id="grafSub">últimas 6 horas</span><button class="link" type="button" id="grafTodos" hidden>Ver todos</button></span></div><div class="fig"><svg id="graf" role="img" aria-label="Processos recebidos por hora"></svg></div></section>
       <section class="bloco" aria-labelledby="h-dist"><div class="sec-cab"><h2 id="h-dist">Por setor</h2><span class="sub">Toque em um setor para vê-lo no gráfico</span></div><div class="pilha" id="pilha" role="img" aria-label="Processos por setor"></div><ul class="leg" id="leg"></ul></section>
@@ -487,7 +499,7 @@ kbd{font:700 12px/1.4 inherit;padding:1px 6px;border-radius:6px;border:1px solid
 @media(max-width:600px){.quadro{grid-auto-columns:82%}}
 </style>
 <section class="tela" id="t-setores">
-  <div class="cab" style="margin-bottom:24px"><div><h1>Quadro de setores</h1><p class="sub">Arraste um cartão para outro setor ou toque nele para agir.</p></div></div>
+  <div class="cab" style="margin-bottom:24px"><div><h1>Quadro de setores</h1><p class="sub">Arraste um cartão para outro setor ou toque nele para agir.</p></div><button class="btn pri" type="button" data-ir="triagem">Triar processo</button></div>
   <div class="linha-f"><div class="sit-w" id="sitW"><div class="seg-f" role="group" aria-label="Situação">
     <button type="button" data-f="todos" aria-pressed="true">Todos <span class="n" data-nf="todos"></span></button>
     <button type="button" data-f="enc" aria-pressed="false">Encaminhados <span class="n" data-nf="enc"></span></button>
@@ -605,8 +617,10 @@ input[type=range]{padding:0;border:0;background:none;accent-color:var(--pri);hei
       <div><label class="rot" for="rValor">Valor que aumenta a prioridade</label><output id="oValor" for="rValor">R$ 100.000</output><input type="range" id="rValor" min="10000" max="500000" step="10000" value="100000"><p class="dica">Processos com valor igual ou maior sobem de prioridade.</p><p class="prev" id="prevValor"></p></div>
     </div>
     <h2 class="sec" style="margin-bottom:16px">Palavras-chave por setor</h2>
-    <div class="seg-set" id="segSet" role="group" aria-label="Setor"></div>
-    <div id="regSetor"></div>
+    <div class="cfg-set">
+      <nav class="seg-set" id="segSet" role="group" aria-label="Setor"></nav>
+      <div id="regSetor"></div>
+    </div>
   </div>
 </section>
 
@@ -771,9 +785,45 @@ h1{font-size:clamp(28px,2.8vw,36px)}
 @keyframes desenha{to{stroke-dashoffset:0}}
 .fig{cursor:crosshair}
 .tela.ativa{animation:none}
-.tela.entra :is(.cab,.subnav,.bloco,.col,.linhas>li,.linha-f,.barra-q,.etapas-w,.form-w,.auth-lado,.auth,.grupo,.situ button,.trilho,.cons-top,.passos-x){animation:entra 300ms var(--eo) both;animation-delay:calc(var(--i,0) * 40ms)}
+.tela.entra :is(.kpis>li,.filtro-a,.cab,.subnav,.bloco,.col,.linhas>li,.linha-f,.barra-q,.etapas-w,.form-w,.auth-lado,.auth,.grupo,.situ button,.trilho,.cons-top,.passos-x){animation:entra 300ms var(--eo) both;animation-delay:calc(var(--i,0) * 40ms)}
 @keyframes entra{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
 ::selection{background:var(--pri-s);color:var(--ink)}
+
+/* Padrão 4 — Painel: faixa de números, mesa e lista de apoio */
+.kpis{list-style:none;margin:0 0 20px;padding:0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));background:var(--sup);border:1px solid var(--linha);border-radius:10px;overflow:hidden}
+.kpis li+li{border-left:1px solid var(--linha)}
+.kpi{display:grid;gap:6px;padding:18px 22px;color:var(--ink);text-decoration:none;transition:background-color var(--m15) ease-out}
+.kpi:hover{background:var(--sup2)}
+.kpi span{font-size:13px;font-weight:600;color:var(--ink2)}
+.kpi b{font-family:"Source Serif 4",Georgia,serif;font-size:40px;font-weight:600;line-height:1;letter-spacing:-.02em;font-variant-numeric:tabular-nums}
+.painel-g{grid-template-columns:minmax(0,1.75fr) minmax(280px,1fr);margin-top:0}
+.apoio .linhas{margin:0;border-top:1px solid var(--linha)}
+.apoio .lr{grid-template-columns:44px minmax(0,1fr) auto}
+.apoio .lr .st,.apoio .lr .ch{display:none}
+@media(max-width:1100px){.painel-g{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:700px){.kpis{grid-template-columns:repeat(2,minmax(0,1fr))}.kpis li:nth-child(3){border-left:0}.kpis li:nth-child(n+3){border-top:1px solid var(--linha)}.kpi{padding:14px 16px}.kpi b{font-size:32px}}
+/* Padrão 9 — Análise: filtro primeiro, números, gráfico */
+.filtro-a{display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin:-8px 0 16px}
+.rot-f{font-size:13px;font-weight:700;color:var(--ink2)}
+.filtro-a .seg-f{display:flex;flex-wrap:wrap}
+.kpis-a{display:grid!important;grid-template-columns:repeat(4,minmax(0,1fr));gap:0!important;margin:0 0 20px!important;background:var(--sup);border:1px solid var(--linha);border-radius:10px;overflow:hidden}
+.kpis-a button{display:grid;gap:6px;padding:18px 22px!important;text-align:left;border:0!important;background:none}
+.kpis-a button+button{border-left:1px solid var(--linha)!important}
+.kpis-a button:hover{background:var(--sup2)}
+.kpis-a span{font-size:13px;font-weight:600;color:var(--ink2)}
+.kpis-a b{font-family:"Source Serif 4",Georgia,serif;font-size:36px!important;font-weight:600;line-height:1}
+@media(max-width:700px){.kpis-a{grid-template-columns:repeat(2,minmax(0,1fr))}.kpis-a button:nth-child(3){border-left:0!important}.kpis-a button:nth-child(n+3){border-top:1px solid var(--linha)!important}}
+
+/* Padrão 5 — Configuração: navegação de setores à esquerda, regras à direita */
+.cfg-set{display:grid;grid-template-columns:240px minmax(0,1fr);gap:32px;align-items:start}
+.cfg-set .seg-set{position:sticky;top:96px;flex-direction:column;flex-wrap:nowrap;gap:2px;margin:0;padding:6px;background:var(--sup);border:1px solid var(--linha);border-radius:10px}
+.cfg-set .seg-set button{justify-content:flex-start;width:100%;min-height:40px;border:0;border-radius:6px;font-weight:600;color:var(--ink2);text-decoration:none}
+.cfg-set .seg-set button:hover{background:var(--sup2);color:var(--ink)}
+.cfg-set .seg-set button[aria-pressed=true]{background:var(--sup2);color:var(--ink);box-shadow:inset 2px 0 0 var(--c)}
+@media(max-width:860px){.cfg-set{grid-template-columns:minmax(0,1fr)}.cfg-set .seg-set{position:static;flex-direction:row;flex-wrap:wrap}.cfg-set .seg-set button{width:auto}}
+.cfg-set .seg-set button{text-align:left}
+#grafTodos{display:none!important}
+.kpi,.kpis-a button{align-content:space-between}
 </style>
 <div class="toast" id="toast" role="status" aria-live="polite"><svg class="ic"><use href="#i-check"/></svg><span id="toastTxt"></span><button type="button" id="toastDesf" hidden>Desfazer</button></div>
 
@@ -966,7 +1016,10 @@ const linhaProc = (p, extra="") => `<li><button type="button" class="lr${p.id===
 function rInicio(){
   const n = processos.length, abertos = processos.filter(p=>!p.concluido), rev = abertos.filter(p=>!p.setor).length;
   const hoje = new Date().toLocaleDateString("pt-BR",{weekday:"long",day:"numeric",month:"long"});
-  $("h-ini").innerHTML = `<span class="hero-n">${n}</span><span class="hero-t">${n===1 ? "processo chegou hoje" : "processos chegaram hoje"}</span>`;
+  $("h-ini").textContent = "Visão de hoje";
+  const qst = st => abertos.filter(p=>statusDe(p)===st).length;
+  $("kTot").textContent = n; $("kEnc").textContent = qst("Encaminhado"); $("kPen").textContent = qst("Pendente de documentos"); $("kRev").textContent = qst("Aguardando revisão humana");
+  $("ultimos").innerHTML = processos.slice(-5).reverse().map(p=>linhaProc(p)).join("");
   $("iniSub").textContent = `${hoje[0].toUpperCase()+hoje.slice(1)}. ${rev ? `${pl(rev,"espera","esperam")} uma pessoa decidir o setor.` : "Nenhum esperando revisão humana."}`;
   const cnt = st => abertos.filter(p=>statusDe(p)===st).length;
   $("rzTot").textContent = n; $("rzAb").textContent = abertos.length;
@@ -983,11 +1036,17 @@ function rInicio(){
   $("pilha").innerHTML = COLUNAS.map(([id,m])=>{ const q = processos.filter(p=>id==="revisao"?!p.setor:p.setor===id).length; return q ? `<i class="c-${m.cor}" data-gset="${id}" style="flex-grow:${q}" title="${esc(m.nome)}: ${q}"></i>` : ""; }).join("");
   $("leg").innerHTML = COLUNAS.map(([id,m])=>{ const q = processos.filter(p=>id==="revisao"?!p.setor:p.setor===id).length; return `<li><button type="button" class="leg-b c-${m.cor}" data-gset="${id}" aria-pressed="false"><i class="pt"></i><span>${esc(m.nome)}</span><b>${q}</b><span>${n?Math.round(q/n*100):0}%</span></button></li>`; }).join("");
   const sts = [["enc","Encaminhados","Encaminhado"],["pend","Pendentes de documentos","Pendente de documentos"],["rev","Em revisão humana","Aguardando revisão humana"]];
-  $("situ").innerHTML = sts.map(([f,l,s])=>`<button type="button" data-ir="setores" data-filtro="${f}"><b>${processos.filter(p=>statusDe(p)===s).length}</b><span class="st ${ST[s][0]}">${ico(ST[s][1])}${l}</span></button>`).join("");
   destacar();
 }
 let setorGraf = null, setorPrev;
+function rSitu(){
+  const base = setorGraf ? processos.filter(p=>setorGraf==="revisao" ? !p.setor : p.setor===setorGraf) : processos;
+  const sts = [["enc","Encaminhados","Encaminhado"],["pend","Pendentes de documentos","Pendente de documentos"],["rev","Em revisão humana","Aguardando revisão humana"]];
+  $("situ").innerHTML = `<button type="button" data-ir="recentes"><span>Recebidos</span><b>${base.length}</b></button>` + sts.map(([f,l,st])=>`<button type="button" data-ir="setores" data-filtro="${f}"><span>${l}</span><b>${base.filter(p=>statusDe(p)===st).length}</b></button>`).join("");
+  $("fSetor").innerHTML = [["","Todos"],...COLUNAS.map(([id,m])=>[id,m.curto||m.nome])].map(([id,t])=>`<button type="button" data-fset="${id}" aria-pressed="${(setorGraf||"")===id}">${esc(t)}</button>`).join("");
+}
 function destacar(){
+  rSitu();
   const gs = setorPrev !== undefined ? setorPrev : setorGraf;
   document.querySelectorAll("#pilha i,#leg [data-gset]").forEach(el=>el.classList.toggle("apaga", !!gs && el.dataset.gset!==gs));
   document.querySelectorAll("#leg [data-gset]").forEach(b=>b.setAttribute("aria-pressed", b.dataset.gset===setorGraf));
@@ -1035,6 +1094,7 @@ $("leg").addEventListener("click", e=>{ const b = e.target.closest("[data-gset]"
 $("leg").addEventListener("pointerover", e=>{ const b = e.target.closest("[data-gset]"); if (!b || e.pointerType==="touch" || setorPrev===b.dataset.gset) return; setorPrev = b.dataset.gset; destacar(); });
 $("leg").addEventListener("pointerleave", ()=>{ if (setorPrev===undefined) return; setorPrev = undefined; destacar(); });
 $("grafTodos").addEventListener("click", ()=>{ setorGraf = null; setorPrev = undefined; destacar(); });
+$("fSetor").addEventListener("click", e=>{ const b = e.target.closest("[data-fset]"); if (!b) return; setorGraf = b.dataset.fset || null; setorPrev = undefined; destacar(); });
 
 let aoVivo = !reduz, timerVivo = null, painelAtual = "inicio";
 const fila = [...CHEGADAS];
@@ -1508,7 +1568,7 @@ function avisar(m, desfazer){
 $("toastDesf").addEventListener("click", ()=>{ const f = desfazerAtual; desfazerAtual = null; if (f) f(); });
 
 const ROTAS = {inicio:["painel","inicio"],recentes:["painel","recentes"],pendencias:["painel","pendencias"],indicadores:["painel","indicadores"],triagem:["triagem"],setores:["setores"],consulta:["consulta"],auditoria:["gestao","auditoria"],regras:["gestao","regras"],entrar:["entrar"],cadastro:["cadastro"],senha:["senha"]};
-const ENTRA = ".cab,.subnav,.bloco,.col,.linhas>li,.linha-f,.barra-q,.etapas-w,.form-w,.auth-lado,.auth,.grupo,.situ button,.trilho,.cons-top,.passos-x";
+const ENTRA = ".kpis>li,.filtro-a,.cab,.subnav,.bloco,.col,.linhas>li,.linha-f,.barra-q,.etapas-w,.form-w,.auth-lado,.auth,.grupo,.situ button,.trilho,.cons-top,.passos-x";
 let entraT;
 function entrarTela(sec){
   if (!sec) return;
@@ -1517,7 +1577,7 @@ function entrarTela(sec){
   sec.querySelectorAll(ENTRA).forEach(el=>{ if (el.closest(".painel:not(.ativo)")) return; el.style.setProperty("--i", Math.min(i++, 9)); });
   sec.classList.add("entra");
   clearTimeout(entraT); entraT = setTimeout(()=>sec.classList.remove("entra"), 900);
-  sec.querySelectorAll(".hero-n,.situ b").forEach(contar);
+  sec.querySelectorAll(".kpi b,.situ b").forEach(contar);
 }
 function contar(el){
   const alvo = parseInt(el.textContent, 10); if (isNaN(alvo) || alvo < 2 || matchMedia("(prefers-reduced-motion: reduce)").matches) return;
