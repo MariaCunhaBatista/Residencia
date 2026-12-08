@@ -221,6 +221,7 @@ p,h1,h2,h3{margin:0}p{text-wrap:pretty}h1{font-family:"Manrope",system-ui,sans-s
 .situ button{display:grid;gap:4px;padding:16px 0;border:0;border-top:2px solid var(--linha);background:none;font:inherit;color:var(--ink);text-align:left;cursor:pointer;transition:border-color var(--m15) ease-out}
 .situ button:hover{border-top-color:var(--pri)}
 .situ b{font-size:30px;font-weight:800;letter-spacing:-.02em;line-height:1.1}.situ span{display:inline-flex;align-items:center;gap:6px;font-size:14px;color:var(--ink2);font-weight:600}.situ .ic{width:16px;height:16px}
+#p-indicadores .g-ind>.bloco{background:none;border:0;border-radius:0;padding:0;box-shadow:none}
 .fig{position:relative;height:260px}.fig>svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
 @media(max-width:860px){.g-ind{grid-template-columns:minmax(0,1fr)}}
 @media(max-width:600px){.situ{grid-template-columns:minmax(0,1fr)}.cab-acoes{width:100%}.cab-acoes .btn{flex:1}}
@@ -471,10 +472,14 @@ details.tec .sub{font-size:13px;font-weight:600}
 .col-cab .cont{min-width:28px;height:28px;padding:0 8px;border-radius:6px;background:transparent;color:var(--ink2);display:grid;place-items:center;font-size:13px;font-weight:800}
 .col-cab .cont{background:var(--sup)}
 .col-corpo{display:grid;gap:10px;align-content:start}
-.col[data-col=revisao]::after{content:"";position:absolute;top:0;bottom:0;right:-8px;width:1px;background:var(--linha)}
+
 .cart{position:relative;background:var(--sup);border-radius:10px;padding:14px;cursor:pointer;border:1px solid var(--linha);transition:opacity var(--m15) ease-out,border-color var(--m15) ease-out}
 .cart:hover{border-color:var(--linha2)}
-.cart.arrastando{opacity:.4}.cart.fim{opacity:.6}.cart.marcado{border-color:var(--pri);box-shadow:inset 0 0 0 1px var(--pri)}
+.col-corpo{gap:0}
+.cart{background:none;border:0;border-bottom:1px solid var(--linha);border-radius:0;padding:14px 2px;transition:opacity var(--m15) ease-out,background-color var(--m15) ease-out}
+.cart:hover{background:var(--sup)}
+.cart-pe{border-top:0;padding-top:0;margin-top:10px}
+.cart.arrastando{opacity:.4}.cart.fim{opacity:.6}.cart.marcado{background:var(--pri-s);box-shadow:none}
 .cart-topo{display:flex;align-items:center;gap:8px;margin-bottom:6px;min-height:24px;padding-right:30px}
 .cart .num{font-size:12px;font-weight:600;color:var(--ink3);white-space:nowrap}
 .cart h3{font-size:15px;line-height:1.35;margin-bottom:4px;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
@@ -889,7 +894,12 @@ h1{font-size:clamp(26px,2.3vw,32px);letter-spacing:-.02em;font-weight:700}
 main .linhas,main .feed-a{background:none!important;border:0!important;border-top:1px solid var(--linha)!important;border-radius:0!important;box-shadow:none!important;overflow:visible!important}
 .painel-g>.apoio{border-left:1px solid var(--linha);padding-left:clamp(24px,3vw,40px)}
 @media(max-width:1100px){.painel-g>.apoio{border-left:0;padding-left:0;border-top:1px solid var(--linha);padding-top:24px}}
-.cart-conf .an-barra{width:48px;height:4px}.cart-conf .an-barra::after{top:-2px;bottom:-2px}
+.cart-dir{margin-left:auto;display:inline-flex;align-items:center;gap:12px}.cart-dir .dm,.cart-dir .cart-conf{margin-left:0}
+.cart h3{margin-bottom:2px}.cart-topo{margin-bottom:4px}
+.cart .cart-pe{flex-direction:column;align-items:flex-start;gap:8px}
+.cart .cart-dir{margin-left:0;display:flex;align-items:center;gap:18px;font-size:13px;font-weight:700;color:var(--ink)}
+.cart .cart-conf{display:inline-flex;align-items:center;gap:8px}
+.cart .cart-conf .an-barra{width:64px;height:6px}.cart-conf .an-barra::after{top:-2px;bottom:-2px}
 .form-w,.auth{background:none!important;border:0!important;border-radius:0!important;box-shadow:none!important;padding:0!important}
 .form-w input,.form-w textarea,.form-w select,.auth input,.auth select{background:var(--sup)}
 .analise{background:none;border:0;border-radius:0;overflow:visible;border-left:1px solid var(--linha);padding-left:clamp(24px,3vw,40px)}
@@ -963,7 +973,21 @@ input[type=range]:disabled{opacity:.45;cursor:not-allowed}
 #p-inicio>.cab .ini-tit .sub{margin:0;font-size:14px;color:var(--ink3);white-space:nowrap}
 #p-inicio>.cab .btn{min-height:36px}
 @media(max-width:1000px){#p-inicio>.cab .ini-tit{display:none}}
+/* Indicadores: números sem caixa, como no Início */
+.kpis-a{background:none!important;border:0!important;border-radius:0!important;overflow:visible!important;margin-bottom:28px!important}
+.kpis-a button{padding-top:6px!important;padding-bottom:6px!important}.kpis-a button:first-child{padding-left:0!important}
+.kpis-a button:hover{background:none}.kpis-a button:hover span{color:var(--ink)}
+@media(max-width:700px){.kpis-a{row-gap:20px}.kpis-a button:nth-child(n+3){border-top:0!important}.kpis-a button:nth-child(3){padding-left:0!important}}
 @media(max-width:760px){#p-inicio>.cab{position:static;height:auto;margin-bottom:20px}#p-inicio>.cab .btn{flex:1}}
+/* cartões crescem com o texto */
+#quadro .col-corpo{gap:10px}
+#quadro .cart{padding:16px 16px 14px;border:1px solid var(--linha);border-radius:10px;height:auto}
+#quadro .cart-topo{flex-wrap:wrap;row-gap:6px}
+#quadro .cart-topo .num{flex:1 1 auto;overflow:visible;text-overflow:clip}
+#quadro .cart h3{display:block;-webkit-line-clamp:unset;overflow:visible;overflow-wrap:anywhere}
+#quadro .cart .cart-pe{padding-top:12px;margin-top:12px}
+#quadro .cart .cart-dir{flex-wrap:wrap;row-gap:6px}
+#quadro .cart-topo .num{flex-basis:100%}#quadro .cart-topo .pr{margin-left:0}
 </style>
 <div class="toast" id="toast" role="status" aria-live="polite"><svg class="ic"><use href="#i-check"/></svg><span id="toastTxt"></span><button type="button" id="toastDesf" hidden>Desfazer</button></div>
 
@@ -1374,10 +1398,9 @@ function cartao(p){
   const tot = p.setor ? SETORES[p.setor].documentos.length : 0, ok = tot - faltando(p).length;
   return `<article class="cart${p.concluido?" fim":""}${sel.has(p.id)?" marcado":""}" draggable="${!p.concluido}" data-abrir="${p.id}" data-id="${p.id}" tabindex="0" aria-label="${esc(p.titulo)}, ${esc(statusDe(p))}">
     ${p.concluido ? "" : `<button type="button" class="sel" data-sel="${p.id}" aria-pressed="${sel.has(p.id)}" aria-label="Selecionar ${esc(p.numero)}">${ico("i-check")}</button>`}
-    <div class="cart-topo"><span class="num">${esc(p.numero)}</span></div>
+    <div class="cart-topo"><span class="num">${esc(p.numero)}</span>${p.prio!=="Normal" ? tagPrio(p.prio) : ""}</div>
     <h3>${esc(p.titulo)}</h3><p class="cart-int">${esc(p.interessado)}</p>
-    ${p.prio!=="Normal" || p.setor ? `<div class="cart-meio">${p.prio!=="Normal" ? tagPrio(p.prio) : ""}${p.conf ? `<span class="cart-conf" title="Índice de confiança: ${termosTxt(p)} ${p.noSetor===1?"aponta":"apontam"} para o setor"><span class="an-barra${p.conf/100 >= cfg.min ? "" : " baixa"}" style="--lim:${Math.round(cfg.min*100)}%"><i style="width:${p.conf}%"></i></span>${p.conf}%</span>` : ""}</div>` : ""}
-    <div class="cart-pe">${tagSt(p)}${tot ? `<span class="dm${ok<tot?" falta":""}" title="${ok} de ${tot} documentos recebidos">${ico("i-doc")}${ok}/${tot}</span>` : ""}</div></article>`;
+    <div class="cart-pe">${tagSt(p)}<span class="cart-dir">${p.conf ? `<span class="cart-conf" title="Índice de confiança: ${termosTxt(p)} ${p.noSetor===1?"aponta":"apontam"} para o setor"><span class="an-barra${p.conf/100 >= cfg.min ? "" : " baixa"}" style="--lim:${Math.round(cfg.min*100)}%"><i style="width:${p.conf}%"></i></span>${p.conf}%</span>` : ""}${tot ? `<span class="dm${ok<tot?" falta":""}" title="${ok} de ${tot} documentos recebidos">${ico("i-doc")}Docs ${ok}/${tot}</span>` : ""}</span></div></article>`;
 }
 const NOMES_F = {alta:"Prioridade alta",pend:"Pendentes",enc:"Encaminhados",rev:"Em revisão",concl:"Concluídos visíveis"};
 function rQuadro(){
