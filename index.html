@@ -111,10 +111,7 @@ p,h1,h2,h3{margin:0}p{text-wrap:pretty}h1{font-family:"Manrope",system-ui,sans-s
 </style>
 <header class="topo" id="topo">
   <div class="topo-in">
-    <div class="drop-w conta-w">
-      <button class="conta" type="button" id="btnConta" aria-haspopup="true" aria-expanded="false" aria-controls="popConta" aria-label="Conta"><span class="av" id="avConta">S8</span><span class="conta-n"><b id="nomeConta"></b><small id="perfilConta"></small></span></button>
-      <div class="pop" id="popConta" hidden></div>
-    </div>
+    <a class="marca" href="#inicio" aria-label="API Center, início"><span class="marca-s" aria-hidden="true">AC</span><span class="marca-n"><b>API Center</b><small>SEFAZ · protótipo</small></span></a>
     <nav class="nav" id="nav" aria-label="Principal">
       <a href="#inicio" data-t="painel">Início</a>
       <a href="#triagem" data-t="triagem">Triagem</a>
@@ -131,6 +128,10 @@ p,h1,h2,h3{margin:0}p{text-wrap:pretty}h1{font-family:"Manrope",system-ui,sans-s
         <div class="pop" id="pop" hidden></div>
       </div>
       </div>
+      <div class="drop-w conta-w">
+      <button class="conta" type="button" id="btnConta" aria-haspopup="true" aria-expanded="false" aria-controls="popConta" aria-label="Conta"><span class="av" id="avConta">S8</span><span class="conta-n"><b id="nomeConta"></b><small id="perfilConta"></small></span></button>
+      <div class="pop" id="popConta" hidden></div>
+    </div>
     </div>
   </div>
 </header>
@@ -511,8 +512,8 @@ kbd{font:700 12px/1.4 inherit;padding:1px 6px;border-radius:6px;border:1px solid
     <button type="button" data-f="enc" aria-pressed="false">Encaminhados <span class="n" data-nf="enc"></span></button>
     <button type="button" data-f="pend" aria-pressed="false">Pendentes <span class="n" data-nf="pend"></span></button>
     <button type="button" data-f="rev" aria-pressed="false">Em revisão <span class="n" data-nf="rev"></span></button>
-  </div><button class="ib" type="button" id="btnFecharSit" aria-label="Fechar filtros de situação" title="Fechar"><svg class="ic"><use href="#i-x"/></svg></button></div>
-  <div class="chips" role="group" aria-label="Filtros"><button class="chip" type="button" id="btnSit" aria-controls="sitW" hidden>Situação</button><button class="chip" type="button" data-f="alta" aria-pressed="false">Prioridade alta</button><button class="chip" type="button" data-f="concl" aria-pressed="false">Mostrar concluídos</button></div></div>
+  </div></div>
+  <div class="chips tog-f" role="group" aria-label="Filtros"><button class="chip" type="button" data-f="alta" aria-pressed="false">Prioridade alta</button><button class="chip" type="button" data-f="concl" aria-pressed="false">Mostrar concluídos</button></div></div>
   <div class="barra-q">
     <div class="busca"><svg class="ic"><use href="#i-busca"/></svg><input id="qBusca" type="search" placeholder="Buscar por número, título ou interessado" aria-label="Buscar processos"></div>
   </div>
@@ -570,8 +571,8 @@ kbd{font:700 12px/1.4 inherit;padding:1px 6px;border-radius:6px;border:1px solid
 <section class="tela" id="t-consulta">
   <div class="cons">
     <div class="cons-top">
-      <div class="cons-hero"><h1>Acompanhe seu processo</h1><p class="sub">Informe o número do protocolo para ver a situação do processo e os documentos pendentes.</p></div>
-      <div><form class="busca-l" id="formCons"><label class="sr" for="cNum">Número do processo</label><input id="cNum" placeholder="SEFAZ-2026-00001" autocomplete="off"><button class="btn pri" type="submit">Consultar</button></form>
+      <div class="cons-hero"><span class="olho">Visão do cidadão</span><h1>Acompanhe seu processo</h1><p class="sub">Informe o número do protocolo para ver a situação do processo e os documentos pendentes.</p></div>
+      <div><form class="busca-l" id="formCons"><label class="sr" for="cNum">Número do processo</label><input id="cNum" placeholder="Ex.: SEFAZ-2026-00001" autocomplete="off"><button class="btn pri" type="submit">Consultar</button></form>
       <div class="sug" id="sug"></div></div>
     </div>
     <div class="res-c" id="resCons"></div>
@@ -829,6 +830,10 @@ h1{font-size:clamp(28px,2.8vw,36px)}
 @media(max-width:860px){.cfg-set{grid-template-columns:minmax(0,1fr)}.cfg-set .seg-set{position:static;flex-direction:row;flex-wrap:wrap}.cfg-set .seg-set button{width:auto}}
 .cfg-set .seg-set button{text-align:left}
 #grafTodos{display:none!important}
+.kpis{background:none;border:0;border-radius:0;overflow:visible;margin-bottom:28px}
+.kpis .kpi{padding-top:6px;padding-bottom:6px}.kpis li:first-child .kpi{padding-left:0}
+.kpis .kpi:hover{background:none}.kpis .kpi:hover span{color:var(--ink)}
+@media(max-width:700px){.kpis{row-gap:20px}.kpis li:nth-child(n+3){border-top:0}.kpis li:nth-child(3) .kpi{padding-left:0}}
 .kpi,.kpis-a button{align-content:space-between}
 
 /* ux-audit: listas em superfície L1 com divisórias; contagem como texto simples */
@@ -886,7 +891,51 @@ h1{font-size:clamp(26px,2.3vw,32px);letter-spacing:-.02em;font-weight:700}
 .an-decisao.rev{background:var(--fis-s);color:var(--fis-t)}
 .cart-meio{display:flex;align-items:center;gap:10px;margin-top:8px}
 .cart-conf{margin-left:auto;display:inline-flex;align-items:center;gap:6px;font-size:12px;font-weight:600;color:var(--ink2);font-variant-numeric:tabular-nums}
+.painel-g{gap:clamp(24px,3vw,40px);margin-top:12px}
+.painel-g>.bloco{background:none;border:0;border-radius:0;box-shadow:none;padding:0}
+main .linhas,main .feed-a{background:none!important;border:0!important;border-top:1px solid var(--linha)!important;border-radius:0!important;box-shadow:none!important;overflow:visible!important}
+.painel-g>.apoio{border-left:1px solid var(--linha);padding-left:clamp(24px,3vw,40px)}
+@media(max-width:1100px){.painel-g>.apoio{border-left:0;padding-left:0;border-top:1px solid var(--linha);padding-top:24px}}
 .cart-conf .an-barra{width:48px;height:4px}.cart-conf .an-barra::after{top:-2px;bottom:-2px}
+.form-w,.auth{background:none!important;border:0!important;border-radius:0!important;box-shadow:none!important;padding:0!important}
+.form-w input,.form-w textarea,.form-w select,.auth input,.auth select{background:var(--sup)}
+.analise{background:none;border:0;border-radius:0;overflow:visible;border-left:1px solid var(--linha);padding-left:clamp(24px,3vw,40px)}
+.tri-grade{gap:clamp(24px,3vw,40px)}
+.an-cab,.an-bloco,.an-vazio,.an-decisao{padding-left:0;padding-right:0}
+.an-cab{padding-top:0}
+.an-decisao.auto,.an-decisao.rev{background:none}
+@media(max-width:1060px){.analise{position:static;border-left:0;padding-left:0;border-top:1px solid var(--linha);padding-top:24px}}
+/* correções da crítica */
+.marca{display:flex;align-items:center;gap:10px;color:var(--ink);text-decoration:none;flex:none}
+.marca-s{display:grid;place-items:center;width:36px;height:36px;border-radius:9px;background:var(--pri-b);color:var(--sobre-pri);font-size:13px;font-weight:800;letter-spacing:.02em}
+.marca-n{display:grid;line-height:1.2}.marca-n b{font-size:15px;font-weight:800}.marca-n small{font-size:12px;color:var(--ink3);font-weight:600}
+.topo-d{display:flex;align-items:center;gap:12px}
+.topo-d .conta-w .pop{left:auto;right:0}
+.topo-d .conta{padding:0}.topo-d .conta-n{display:none}
+@media(max-width:600px){.marca-n small{display:none}}
+.linha-f{flex-direction:row;align-items:center;flex-wrap:wrap;gap:10px 20px}
+.linha-f .chips{order:0;margin-left:0}
+.linha-f .sit-w{width:auto;max-width:100%}
+.linha-f .sit-w .seg-f{flex:none;width:fit-content;max-width:100%;overflow-x:auto;scrollbar-width:none}
+.linha-f .sit-w .seg-f button{flex:none}
+.tog-f{gap:6px}
+.tog-f .chip{gap:8px;padding:0 12px;border:1px solid var(--linha);background:var(--sup);text-decoration:none!important}
+.tog-f .chip::before{content:"";width:14px;height:14px;border-radius:4px;border:1.5px solid var(--ink3);flex:none;transition:background-color var(--m15) ease-out,border-color var(--m15) ease-out}
+.tog-f .chip[aria-pressed=true]{border-color:var(--ink);color:var(--ink)}
+.tog-f .chip[aria-pressed=true]::before{background:var(--ink) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath d='M3.5 8.5l3 3 6-7' fill='none' stroke='white' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center/11px no-repeat;border-color:var(--ink)}
+[data-theme=dark] .tog-f .chip[aria-pressed=true]::before{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath d='M3.5 8.5l3 3 6-7' fill='none' stroke='black' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E")}
+@media(max-width:600px){.linha-f .sit-w .seg-f{display:grid;grid-template-columns:1fr 1fr;overflow:visible}.linha-f .sit-w .seg-f button{justify-content:center}.linha-f{flex-direction:column;align-items:stretch}.linha-f .sit-w,.linha-f .sit-w .seg-f{width:100%}.quadro-dica{display:none}}
+.an-decisao{padding-top:0;padding-bottom:20px;border-bottom:1px solid var(--linha);font-weight:400}
+.an-decisao .an-rot{display:block;margin-bottom:6px}
+.an-res{display:flex;align-items:center;gap:10px;font-size:20px;font-weight:800;letter-spacing:-.01em;line-height:1.25;color:var(--ink)}
+.an-res .pt{width:10px;height:10px;border-radius:50%;background:var(--c);flex:none}
+.an-decisao.rev .an-res{color:var(--fis-t)}
+.an-decisao .an-nota{margin-top:6px}
+.papeis{width:56px;height:6px;display:block;background:var(--linha);border-radius:3px;overflow:hidden;gap:0}
+.papeis i{height:100%;background:var(--c);box-shadow:none;transform:none!important;border-radius:3px}
+.olho{display:block;font-size:12px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--ink3);margin-bottom:8px}
+.cons:has(.hist-t .ficticio) #sug{display:none}
+.docs-nota{font-size:13px;color:var(--ink3);margin:4px 0 8px}
 </style>
 <div class="toast" id="toast" role="status" aria-live="polite"><svg class="ic"><use href="#i-check"/></svg><span id="toastTxt"></span><button type="button" id="toastDesf" hidden>Desfazer</button></div>
 
@@ -924,14 +973,14 @@ const EXEMPLOS = [
   {r:"Caso ambíguo",t:"Solicitação diversa",i:"Distribuidora Litoral Ltda",x:"Solicito informações sobre o contrato da empresa e a situação do ICMS, além da alteração cadastral pendente.",d:[]}
 ];
 const SEMENTE = [
-  {t:"Parcelamento de débito de ICMS",i:"Mercado Siqueira Ltda",x:"Requer parcelamento do débito de ICMS em 24 parcelas, conforme guia anexa.",d:["Requerimento assinado","Documento de identificação","Comprovante de pagamento ou guia"],m:290},
+  {t:"Parcelamento de débito de ICMS",i:"Mercado Siqueira Ltda",x:"Requer parcelamento do débito de ICMS em 24 parcelas, conforme guia anexa. A empresa mantém contrato de fornecimento com o Estado.",d:["Requerimento assinado","Documento de identificação","Comprovante de pagamento ou guia"],m:290},
   {t:"Licença-prêmio",i:"Carlos Lima (servidor)",x:"Solicito licença prêmio. Sou servidor efetivo com lotação na Superintendência.",d:["Requerimento assinado","Documento de identificação","Matrícula do servidor"],m:235},
   {t:"Pregão para notebooks",i:"Gerência de TI",x:"Abertura de pregão eletrônico para compra de 80 notebooks, valor estimado de R$ 320.000,00, conforme termo de referência e cotação.",d:["Requerimento assinado","Termo de referência","Orçamento / cotação"],m:200},
   {t:"Baixa de inscrição estadual",i:"Ateliê Costa ME",x:"Solicito a baixa da inscrição estadual por encerramento das atividades.",d:["Requerimento assinado","Contrato social"],m:170},
   {t:"Auto de infração - defesa urgente",i:"Transportes Nordeste SA",x:"Apresento defesa contra auto de infração de ICMS no valor de R$ 410.000,00. Prazo para defesa vence amanhã. Urgente.",d:["Requerimento assinado","Documento de identificação","Comprovante de pagamento ou guia"],m:125},
   {t:"Abertura de empresa",i:"Doces da Vó Ltda",x:"Solicito inscrição estadual para abertura de empresa no ramo alimentício, conforme contrato social e cartão CNPJ.",d:["Requerimento assinado","Contrato social","Cartão CNPJ"],m:110},
   {t:"Pedido de informações",i:"Escritório Contábil Alfa",x:"Gostaria de orientação sobre o procedimento correto para o meu cliente.",d:["Requerimento assinado"],m:70},
-  {t:"Restituição de IPVA",i:"Ana Paula Rocha",x:"Requer restituição de IPVA pago indevidamente após venda do veículo.",d:["Requerimento assinado","Documento de identificação"],m:40},
+  {t:"Restituição de IPVA",i:"Ana Paula Rocha",x:"Requer restituição de IPVA pago indevidamente após venda do veículo. Sou servidor público estadual.",d:["Requerimento assinado","Documento de identificação"],m:40},
   {t:"Diárias de viagem",i:"Roberto Alves (servidor)",x:"Solicito pagamento de diária referente a viagem a serviço. Sou servidor lotado em Itabaiana.",d:["Requerimento assinado","Documento de identificação","Matrícula do servidor"],m:15}
 ];
 const CHEGADAS = [
@@ -976,17 +1025,20 @@ function triar(titulo, texto){
   for (const [id,s] of Object.entries(SETORES)){ achadas[id] = s.palavras.filter(p=>contem(t,norm(p))); pts[id] = achadas[id].length; }
   const total = Object.values(pts).reduce((a,b)=>a+b,0);
   const [melhor,max] = Object.entries(pts).sort((a,b)=>b[1]-a[1])[0];
+  const empate = max>0 ? ORDEM.filter(id=>pts[id]===max) : [];
   const conf = total ? max/total : 0;
-  const revisao = total===0 || conf < cfg.min;
+  const revisao = total===0 || empate.length>1 || conf < cfg.min;
   let p = 0; const motivos = [];
   for (const [w,peso] of URG) if (contem(t,norm(w))) { p += peso; motivos.push(`menciona "${w}"`); }
   const vals = [...(titulo+" "+texto).matchAll(/R\$\s?([\d.]+(?:,\d{2})?)/gi)].map(m=>Number(m[1].replace(/\./g,"").replace(",",".")));
   const valor = vals.length ? Math.max(...vals) : null;
   if (valor && valor >= cfg.valor){ p += 2; motivos.push(`valor alto (${brl(valor)})`); }
-  return {setor: revisao ? null : melhor, sugestao: max>0 ? melhor : null, conf: Math.round(conf*100),
+  return {setor: revisao ? null : melhor, sugestao: max>0 && empate.length<2 ? melhor : null, empate: empate.length>1 ? empate : [], termos: total, noSetor: max, conf: Math.round(conf*100),
     palavras: max>0 ? achadas[melhor] : [], revisao, prio: p>=3 ? "Alta" : p>=1 ? "Média" : "Normal", motivos, valor};
 }
 const meta = p => p.setor ? SETORES[p.setor] : REV;
+const termosTxt = p => p.termos ? `${p.noSetor} de ${pl(p.termos,"termo","termos")}` : "";
+const empateTxt = p => (p.empate||[]).map(id=>SETORES[id].nome).join(", ").replace(/, ([^,]*)$/," e $1");
 const faltando = p => p.setor ? SETORES[p.setor].documentos.filter(d=>!p.docs.includes(d)) : [];
 function statusDe(p){
   if (p.concluido) return "Concluído";
@@ -1006,7 +1058,7 @@ function criar(e, quando = new Date()){
   if (faltando(p).length) p.hist.push({quando, txt:"Aguardando documentos do interessado"});
   else if (p.setor) p.hist.push({quando, txt:`Encaminhado ao setor ${SETORES[p.setor].nome}`});
   processos.push(p);
-  log("TRIAGEM", p, p.setor ? `Encaminhado para <b>${esc(meta(p).nome)}</b> com índice de confiança de ${p.conf}% e prioridade ${p.prio.toLowerCase()}.` : `Enviado para <b>revisão humana</b>: ${p.conf ? `índice de confiança de ${p.conf}%, abaixo do mínimo` : "nenhuma palavra-chave reconhecida"}; prioridade ${p.prio.toLowerCase()}.`, quando);
+  log("TRIAGEM", p, p.setor ? `Encaminhado para <b>${esc(meta(p).nome)}</b> com índice de confiança de ${p.conf}% (${termosTxt(p)}) e prioridade ${p.prio.toLowerCase()}.` : `Enviado para <b>revisão humana</b>: ${p.empate.length ? `empate entre ${esc(empateTxt(p))}` : p.conf ? `índice de confiança de ${p.conf}% (${termosTxt(p)}), abaixo do mínimo` : "nenhuma palavra-chave reconhecida"}; prioridade ${p.prio.toLowerCase()}.`, quando);
   return p;
 }
 const foto = ps => ps.map(p=>({p, s:{setor:p.setor,revisao:p.revisao,corrigido:p.corrigido,concluido:p.concluido,docs:[...p.docs],hist:p.hist.length}}));
@@ -1025,9 +1077,9 @@ class Palco {
   }
   render(){
     if (this.ocupado) return;
-    const abertos = processos.filter(p=>!p.concluido);
-    this.band.innerHTML = COLUNAS.map(([id,m])=>{ const q = abertos.filter(p=>id==="revisao"?!p.setor:p.setor===id).length;
-      return `<div class="bandeja c-${m.cor}${this.alvo===id?" alvo":""}" data-b="${id}"><span class="pt" aria-hidden="true"></span><span class="bn bn-l">${esc(m.nome)}</span><span class="bn bn-c">${esc(m.curto)}</span><span class="papeis" aria-hidden="true">${"<i></i>".repeat(Math.min(q,6))}</span><b class="bc">${q}</b></div>`; }).join("");
+    const abertos = processos.filter(p=>!p.concluido), qs = COLUNAS.map(([id])=>abertos.filter(p=>id==="revisao"?!p.setor:p.setor===id).length), qMax = Math.max(1,...qs);
+    this.band.innerHTML = COLUNAS.map(([id,m],ix)=>{ const q = qs[ix];
+      return `<div class="bandeja c-${m.cor}${this.alvo===id?" alvo":""}" data-b="${id}"><span class="pt" aria-hidden="true"></span><span class="bn bn-l">${esc(m.nome)}</span><span class="bn bn-c">${esc(m.curto)}</span><span class="papeis" aria-hidden="true"><i style="width:${q/qMax*100}%"></i></span><b class="bc">${q}</b></div>`; }).join("");
     this.desenhar();
   }
   desenhar(){
@@ -1197,15 +1249,19 @@ function rAnalise(){
   const porSetor = ORDEM.map(id=>[id, SETORES[id].palavras.filter(w=>contem(t,norm(w)))]);
   const tot = porSetor.reduce((n,[,l])=>n+l.length,0), maxN = Math.max(1,...porSetor.map(([,l])=>l.length));
   const sug = a.sugestao ? SETORES[a.sugestao] : null;
+  const conclusao = a.empate.length ? {t:"Revisão humana", d:`Empate entre ${esc(empateTxt(a))}, com ${pl(a.noSetor,"termo","termos")} cada. Um servidor escolhe o setor.`}
+    : !tot ? {t:"Revisão humana", d:"Nenhuma palavra-chave reconhecida. Um servidor escolhe o setor."}
+    : a.revisao ? {t:"Revisão humana", d:`Sugestão: ${esc(sug.nome)}, mas o índice fica abaixo do mínimo de ${lim}%.`}
+    : {t:`Encaminhar para ${esc(sug.nome)}`, d:`Índice de ${a.conf}%, acima do mínimo de ${lim}%. Segue sem revisão.`};
   el.innerHTML = `
-    <div class="an-bloco"><span class="an-rot">Setor sugerido</span>${sug ? `<b class="an-setor c-${sug.cor}"><i class="pt"></i>${esc(sug.nome)}</b>` : `<b class="an-setor">Nenhum termo reconhecido</b>`}</div>
+    <div class="an-decisao ${a.revisao?"rev":"auto"}"><span class="an-rot">Resultado previsto</span>
+      <b class="an-res">${!a.revisao && sug ? `<i class="pt c-${sug.cor}" aria-hidden="true"></i>` : ""}${conclusao.t}</b><p class="an-nota">${conclusao.d}</p></div>
     <div class="an-bloco"><span class="an-rot">Índice de confiança</span>
       <div class="an-conf"><b>${tot ? a.conf+"%" : "—"}</b><span class="an-barra${a.revisao?" baixa":""}" style="--lim:${lim}%"><i style="width:${tot?a.conf:0}%"></i></span></div>
-      <p class="an-nota">${!tot ? "Sem termos, o processo vai para revisão humana." : a.revisao ? `Abaixo do mínimo de ${lim}%: vai para revisão humana.` : `Igual ou acima do mínimo de ${lim}%: encaminhamento automático.`}</p></div>
+      <p class="an-nota">${!tot ? "Nenhum termo encontrado." : a.empate.length ? `${pl(tot,"termo encontrado","termos encontrados")}, divididos igualmente entre ${a.empate.length} setores.` : `${termosTxt(a)} ${a.noSetor===1?"encontrado aponta":"encontrados apontam"} para ${esc(sug.nome)}. A linha marca o mínimo de ${lim}%.`}</p></div>
     <div class="an-bloco"><span class="an-rot">Palavras-chave por setor</span>
       <ul class="an-setores">${porSetor.map(([id,l])=>`<li class="c-${SETORES[id].cor}"><span>${esc(SETORES[id].nome)}</span><b>${l.length}</b><span class="an-mini"><i style="width:${l.length/maxN*100}%"></i></span>${l.length ? `<span class="an-termos">${l.map(esc).join(", ")}</span>` : ""}</li>`).join("")}</ul></div>
-    <div class="an-bloco an-linha"><span class="an-rot">Prioridade</span>${tagPrio(a.prio)}${a.motivos.length ? `<span class="an-nota">${esc(a.motivos.join("; "))}</span>` : ""}</div>
-    <div class="an-decisao ${a.revisao?"rev":"auto"}">${a.revisao ? "Decisão prevista: revisão humana" : `Decisão prevista: encaminhar para ${esc(sug.nome)}`}</div>`;
+    <div class="an-bloco an-linha"><span class="an-rot">Prioridade</span>${tagPrio(a.prio)}${a.motivos.length ? `<span class="an-nota">${esc(a.motivos.join("; "))}</span>` : ""}</div>`;
 }
 $("formTri").addEventListener("input", rAnalise);
 $("chips").addEventListener("click", ev=>{
@@ -1273,7 +1329,7 @@ function mostrarResultado(p){
     <dl class="fatos">
       <div class="fato"><dt>Situação</dt><dd class="sit">${tagSt(p)}<span class="sub" style="font-size:14px">${st==="Pendente de documentos" ? `Falta ${fal.join(", ")}.` : st==="Encaminhado" ? `Já está na fila de ${esc(m.nome)}.` : "Aguardando um servidor escolher o setor."}</span></dd></div>
       <div class="fato c-${m.cor}"><dt>Confiança ${ajuda("conf")}</dt><dd>${ajudaTxt("conf")}<div class="conf"><b>${p.conf}%</b><div class="barra"><i id="resBarra"></i></div></div>
-        <p class="sub" style="margin-top:6px;font-size:14px">${p.revisao ? (p.sugestao ? `Sugestão: ${esc(SETORES[p.sugestao].nome)}, abaixo do mínimo de ${Math.round(cfg.min*100)}%. Um servidor decide.` : "Nenhuma palavra-chave reconhecida. Um servidor decide.") : "Acima do mínimo, encaminhado sozinho."}</p></dd></div>
+        <p class="sub" style="margin-top:6px;font-size:14px">${p.revisao ? (p.empate.length ? `Empate entre ${esc(empateTxt(p))}. Um servidor decide.` : p.sugestao ? `Sugestão: ${esc(SETORES[p.sugestao].nome)} (${termosTxt(p)}), abaixo do mínimo de ${Math.round(cfg.min*100)}%. Um servidor decide.` : "Nenhuma palavra-chave reconhecida. Um servidor decide.") : `${termosTxt(p)} ${p.noSetor===1?"aponta":"apontam"} para este setor. Acima do mínimo, encaminhado sozinho.`}</p></dd></div>
       <div class="fato"><dt>Prioridade</dt><dd>${tagPrio(p.prio, true)}<ul class="lst">${p.motivos.length ? p.motivos.map(x=>`<li>${esc(x)}</li>`).join("") : "<li>Sem sinais de urgência</li>"}</ul></dd></div>
       <div class="fato"><dt>Palavras que decidiram</dt><dd>${p.palavras.length ? p.palavras.map(w=>`<span class="pal">${esc(w)}</span>`).join("") : `<span class="sub">Nenhuma</span>`}</dd></div>
       <div class="fato"><dt>Documentos</dt><dd><ul class="chk">${p.setor ? SETORES[p.setor].documentos.map(d=>fal.includes(d) ? `<li class="fal">${ico("i-x")}${esc(d)}</li>` : `<li class="ok">${ico("i-check")}${esc(d)}</li>`).join("") : "<li>Definidos depois da revisão</li>"}</ul></dd></div>
@@ -1292,7 +1348,7 @@ function cartao(p){
     ${p.concluido ? "" : `<button type="button" class="sel" data-sel="${p.id}" aria-pressed="${sel.has(p.id)}" aria-label="Selecionar ${esc(p.numero)}">${ico("i-check")}</button>`}
     <div class="cart-topo"><span class="num">${esc(p.numero)}</span></div>
     <h3>${esc(p.titulo)}</h3><p class="cart-int">${esc(p.interessado)}</p>
-    ${p.prio!=="Normal" || p.setor ? `<div class="cart-meio">${p.prio!=="Normal" ? tagPrio(p.prio) : ""}${p.conf ? `<span class="cart-conf" title="Índice de confiança da triagem"><span class="an-barra${p.conf/100 >= cfg.min ? "" : " baixa"}" style="--lim:${Math.round(cfg.min*100)}%"><i style="width:${p.conf}%"></i></span>${p.conf}%</span>` : ""}</div>` : ""}
+    ${p.prio!=="Normal" || p.setor ? `<div class="cart-meio">${p.prio!=="Normal" ? tagPrio(p.prio) : ""}${p.conf ? `<span class="cart-conf" title="Índice de confiança: ${termosTxt(p)} ${p.noSetor===1?"aponta":"apontam"} para o setor"><span class="an-barra${p.conf/100 >= cfg.min ? "" : " baixa"}" style="--lim:${Math.round(cfg.min*100)}%"><i style="width:${p.conf}%"></i></span>${p.conf}%</span>` : ""}</div>` : ""}
     <div class="cart-pe">${tagSt(p)}${tot ? `<span class="dm${ok<tot?" falta":""}" title="${ok} de ${tot} documentos recebidos">${ico("i-doc")}${ok}/${tot}</span>` : ""}</div></article>`;
 }
 const NOMES_F = {alta:"Prioridade alta",pend:"Pendentes",enc:"Encaminhados",rev:"Em revisão",concl:"Concluídos visíveis"};
@@ -1328,11 +1384,6 @@ function rSel(){
   bar.innerHTML = `<b>${pl(sel.size,"selecionado","selecionados")}</b><span style="color:#c9d0e6;font-size:14px">Mover para</span>${ORDEM.map(id=>`<button type="button" class="mv c-${SETORES[id].cor}" data-mvsel="${id}"><i class="pt"></i>${esc(SETORES[id].curto)}</button>`).join("")}<button type="button" class="fx" id="selLimpar" aria-label="Limpar seleção">${ico("i-x")}</button>`;
 }
 $("qBusca").addEventListener("input", rQuadro);
-let sitVisivel = true; try { sitVisivel = localStorage.getItem("sitFiltros")!=="0"; } catch(e) {}
-function rSit(){ $("sitW").hidden = !sitVisivel; $("btnSit").hidden = sitVisivel; try { localStorage.setItem("sitFiltros", sitVisivel ? "1" : "0"); } catch(e) {} }
-rSit();
-$("btnFecharSit").addEventListener("click", ()=>{ sitVisivel = false; rSit(); $("btnSit").focus(); avisar("Filtros de situação fechados. Reabra no botão Situação, na linha de filtros.", ()=>{ sitVisivel = true; rSit(); avisar("Ação desfeita."); }); });
-$("btnSit").addEventListener("click", ()=>{ sitVisivel = true; rSit(); $("sitW").querySelector("[data-f]")?.focus(); });
 
 document.querySelectorAll("[data-f]").forEach(b=>b.addEventListener("click", ()=>{
   const f = b.dataset.f; if (f==="todos"){ ["pend","enc","rev"].forEach(k=>filtros[k]=false); rQuadro(); return; } const v = !filtros[f];
@@ -1386,7 +1437,7 @@ function rFolha(p){
       <div class="f-sec f-linha">${tagSt(p)}${tagPrio(p.prio, true)}<span class="sub" style="font-size:14px">entrou às ${hora(p.criado)}</span></div>
       <div class="f-sec"><span class="rot">${p.setor ? "Setor responsável" : "Para qual setor vai? Escolha abaixo"}${p.setor ? "" : ajuda("rev")}</span>${p.setor ? "" : ajudaTxt("rev")}
         <div class="seg">${ORDEM.map((id,i)=>{ const s = SETORES[id]; return `<button type="button" class="c-${s.cor}" data-mover="${id}" aria-pressed="${p.setor===id}" ${p.concluido?"disabled":""}>${ico(s.ic)}${esc(s.nome)}<kbd>${i+1}</kbd></button>`; }).join("")}</div>
-        <p class="sub" style="margin-top:10px;font-size:14px">${p.corrigido ? "Setor escolhido por um servidor." : p.setor ? `Escolhido pela triagem, com índice de confiança de ${p.conf}%.` : `A triagem chegou a um índice de confiança de ${p.conf}%${p.sugestao ? ` e sugeriu ${esc(SETORES[p.sugestao].nome)}` : ""}.`}</p></div>
+        <p class="sub" style="margin-top:10px;font-size:14px">${p.corrigido ? "Setor escolhido por um servidor." : p.setor ? `Escolhido pela triagem, com índice de confiança de ${p.conf}% (${termosTxt(p)}).` : p.empate && p.empate.length ? `A triagem encontrou um empate entre ${esc(empateTxt(p))}.` : `A triagem chegou a um índice de confiança de ${p.conf}%${p.sugestao ? ` e sugeriu ${esc(SETORES[p.sugestao].nome)}` : ""}.`}</p></div>
       ${p.setor ? `<div class="f-sec"><span class="rot">Documentos: toque para marcar como recebido</span><div class="dbtns">${SETORES[p.setor].documentos.map(d=>`<button type="button" class="dbtn" data-doc="${esc(d)}" aria-pressed="${!fal.includes(d)}" ${p.concluido?"disabled":""}><span class="cx">${ico("i-check")}</span>${esc(d)}</button>`).join("")}</div></div>` : ""}
       <div class="f-sec"><span class="rot">Interessado</span><p>${esc(p.interessado)}</p></div>
       <div class="f-sec"><span class="rot">Requerimento</span><p class="f-txt">${esc(p.texto)}</p></div>
@@ -1483,7 +1534,7 @@ function rRegras(){
     <span class="rot">${pl(s.palavras.length,"palavra-chave","palavras-chave")}</span>
     <div>${s.palavras.map((w,i)=>rmPend===`${setorRegra}:${i}` ? `<span class="kw-conf" role="group" aria-label="Confirmar remoção">Remover "${esc(w)}" de ${esc(s.nome)}?<button type="button" class="rm-ok" data-rmok="${setorRegra}:${i}">Remover palavra-chave</button><button type="button" data-rmno>Cancelar</button></span>` : `<span class="kw">${esc(w)}<button type="button" data-rm="${setorRegra}:${i}" aria-label="Remover ${esc(w)}">${ico("i-x")}</button></span>`).join("")}</div>
     <form class="add" data-add="${setorRegra}"><input placeholder="Nova palavra-chave" aria-label="Nova palavra-chave para ${esc(s.nome)}"><button class="btn" type="submit">Adicionar</button></form>
-    <div class="sec"><span class="rot">Documentos obrigatórios</span><ul class="docs-r">${s.documentos.map(d=>`<li>${esc(d)}</li>`).join("")}</ul></div></div>`;
+    <div class="sec"><span class="rot">Documentos obrigatórios</span><p class="docs-nota">Lista fixa neste protótipo. A triagem usa estes itens para marcar o que falta.</p><ul class="docs-r">${s.documentos.map(d=>`<li>${esc(d)}</li>`).join("")}</ul></div></div>`;
 }
 function rPrevia(){
   const n = processos.length;
