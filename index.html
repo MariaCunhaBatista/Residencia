@@ -111,7 +111,7 @@ p,h1,h2,h3{margin:0}p{text-wrap:pretty}h1{font-family:"Manrope",system-ui,sans-s
 </style>
 <header class="topo" id="topo">
   <div class="topo-in">
-    <a class="marca" href="#inicio" aria-label="API Center, início"><span class="marca-s" aria-hidden="true">AC</span><span class="marca-n"><b>API Center</b><small>SEFAZ · protótipo</small></span></a>
+    <a class="marca" href="#inicio" aria-label="Squad 8, início"><span class="marca-n"><b>Squad 8</b><small>SEFAZ · protótipo</small></span></a>
     <nav class="nav" id="nav" aria-label="Principal">
       <a href="#inicio" data-t="painel">Início</a>
       <a href="#triagem" data-t="triagem">Triagem</a>
@@ -427,8 +427,7 @@ details.tec .sub{font-size:13px;font-weight:600}
       </div>
     </form>
     </div>
-    <aside class="analise" aria-labelledby="hAnal">
-      <div class="an-cab"><h2 id="hAnal">Análise em tempo real</h2><p>Prévia da classificação enquanto você preenche. Nada é registrado antes de confirmar.</p></div>
+    <aside class="analise" aria-label="Análise em tempo real">
       <div id="anCorpo" aria-live="polite"></div>
     </aside>
     </div>
@@ -445,10 +444,10 @@ details.tec .sub{font-size:13px;font-weight:600}
 .barra-q .busca{position:relative;flex:1 1 auto}.barra-q .busca .ic{position:absolute;left:14px;top:50%;transform:translateY(-50%);color:var(--ink3)}
 .barra-q .busca input{padding-left:50px;min-height:54px;font-size:17px;border-radius:6px}
 .barra-q .busca .ic{width:22px;height:22px;left:16px}
-.seg-f{display:inline-flex;gap:2px;padding:4px;background:var(--sup);border-radius:6px;overflow-x:auto;scrollbar-width:none}
+.seg-f{display:inline-flex;gap:2px;padding:0;background:none;border-radius:0;overflow-x:auto;scrollbar-width:none}
 .seg-f button{display:inline-flex;align-items:center;gap:8px;min-height:38px;padding:0 14px;border:0;border-radius:6px;background:none;color:var(--ink2);font:inherit;font-size:14px;font-weight:600;cursor:pointer;white-space:nowrap;transition:background-color var(--m15) ease-out,color var(--m15) ease-out}
 .seg-f button:hover{color:var(--ink)}
-.seg-f button[aria-pressed=true]{background:var(--pri-b);color:var(--sobre-pri)}
+.seg-f button[aria-pressed=true]{color:var(--ink);text-decoration:underline 2px;text-underline-offset:8px}
 .seg-f .n{font-size:12px;font-weight:700;opacity:.7}
 .sit-w{display:flex;align-items:center;gap:6px;margin-bottom:0;max-width:100%}.sit-w .seg-f{display:flex;width:fit-content;max-width:100%}.sit-w .ib{flex:none;width:38px;height:38px;color:var(--ink3)}.sit-w .ib:hover{color:var(--ink)}
 .filtros-w .btn.so-ic{position:relative}
@@ -936,6 +935,25 @@ main .linhas,main .feed-a{background:none!important;border:0!important;border-to
 .olho{display:block;font-size:12px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--ink3);margin-bottom:8px}
 .cons:has(.hist-t .ficticio) #sug{display:none}
 .docs-nota{font-size:13px;color:var(--ink3);margin:4px 0 8px}
+/* filtros sem caixa: item ativo marcado só por uma linha, como no menu */
+.seg-f{background:none;border:0;padding:0;border-radius:0;gap:4px}
+.seg-f button{border-radius:0;padding:0 10px;text-decoration:none}
+.seg-f button[aria-pressed=true]{background:none;color:var(--ink);text-decoration:none;box-shadow:inset 0 -2px 0 var(--ink)}
+.tog-f .chip{border:0;background:none;padding:0 6px}
+.col-cab .cont{background:none;min-width:0;padding:0}
+/* triagem centralizada */
+#triForm{max-width:1180px;margin:0 auto}
+#triForm .trilho{justify-content:center;text-align:center}
+.tri-grade:has(#anCorpo:empty){grid-template-columns:minmax(0,1fr)}
+.tri-grade:has(#anCorpo:empty) .analise{display:none}
+.tri-grade:has(#anCorpo:empty) .form-w{width:100%;max-width:820px;margin:0 auto}
+/* triagem ocupa a altura da tela: botões descem para o pé */
+#triForm{display:flex;flex-direction:column;min-height:calc(100dvh - 164px)}
+#triForm .tri-grade{flex:1}
+#triForm .form-w{display:flex;flex-direction:column;height:100%}
+#formTri{flex:1;display:flex;flex-direction:column}
+#formTri .etp{margin-bottom:40px}
+#formTri .acoes-w{margin-top:auto}
 </style>
 <div class="toast" id="toast" role="status" aria-live="polite"><svg class="ic"><use href="#i-check"/></svg><span id="toastTxt"></span><button type="button" id="toastDesf" hidden>Desfazer</button></div>
 
@@ -1244,7 +1262,7 @@ $("chips").innerHTML = EXEMPLOS.map((e,i)=>`<button type="button" class="chip" d
 $("fDocs").innerHTML = TODOS_DOCS.map(d=>`<label class="dchip"><input class="sr" type="checkbox" value="${esc(d)}">${ico("i-check")}${esc(d)}</label>`).join("");
 function rAnalise(){
   const ti = $("fTitulo").value, tx = $("fTexto").value, el = $("anCorpo"); if (!el) return;
-  if (!ti.trim() && !tx.trim()){ el.innerHTML = `<p class="an-vazio">Preencha o título e o texto do requerimento, ou escolha um exemplo, para ver o setor sugerido, o índice de confiança e a prioridade.</p>`; return; }
+  if (!ti.trim() && !tx.trim()){ el.innerHTML = ""; return; }
   const a = triar(ti, tx), t = norm(ti+"\n"+tx), lim = Math.round(cfg.min*100);
   const porSetor = ORDEM.map(id=>[id, SETORES[id].palavras.filter(w=>contem(t,norm(w)))]);
   const tot = porSetor.reduce((n,[,l])=>n+l.length,0), maxN = Math.max(1,...porSetor.map(([,l])=>l.length));
