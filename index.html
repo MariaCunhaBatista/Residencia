@@ -17,10 +17,10 @@
 :root{color-scheme:light dark;
 --bg:light-dark(#ebebeb,#0e0e0f);--sup:light-dark(#fff,#19191b);--sup2:light-dark(#f1f1f1,#232326);--linha:light-dark(#e2e2e2,#2b2b2f);--linha2:light-dark(#c9c9c9,#3b3b40);
 --ink:light-dark(#141414,#f2f2f2);--ink2:light-dark(#474747,#bdbdbd);--ink3:light-dark(#5c5c5c,#949494);
---pri:light-dark(#141414,#f2f2f2);--pri-b:light-dark(#141414,#f2f2f2);--pri-s:light-dark(#e4e4e4,#2c2c30);--sobre-pri:light-dark(#fff,#141414);--escuro:light-dark(#1c1c1e,#2a2a2e);
+--lar:#ff5a1f;--lar-t:light-dark(#c2410c,#ff8a5c);--pri:light-dark(#c2410c,#ff7a45);--pri-b:#ff5a1f;--pri-s:light-dark(#ffeadf,#36190c);--sobre-pri:#141414;--escuro:light-dark(#1c1c1e,#2a2a2e);
 --adm:#7c5cff;--adm-s:light-dark(#efebff,#262046);--adm-t:light-dark(#5434d4,#bcaeff);
 --com:#12b76a;--com-s:light-dark(#e3f8ee,#11301f);--com-t:light-dark(#087443,#71e0aa);
---fis:#f59e0b;--fis-s:light-dark(#fef3dc,#33270c);--fis-t:light-dark(#8a4b00,#f8c565);
+--fis:#e0b000;--fis-s:light-dark(#fdf6d6,#2e2807);--fis-t:light-dark(#735400,#f2d468);
 --cad:#ec4899;--cad-s:light-dark(#fde7f1,#3a1428);--cad-t:light-dark(#b0115f,#f59ac6);
 --rev:#64748b;--rev-s:light-dark(#eaeef4,#21283c);--rev-t:light-dark(#3d4b63,#b9c3d6);
 --alta-s:light-dark(#feeceb,#3a1614);--alta-t:light-dark(#b42318,#f6877d);
@@ -737,6 +737,40 @@ input,textarea,select,.add input,.barra-q .busca input{border-radius:14px}
 .situ button:hover span{color:var(--ink)}
 .situ b{font-size:28px}
 
+
+/* ===== SaaS premium: preto e branco com destaque laranja ===== */
+.nav a[aria-current=page]{text-decoration-color:var(--lar)}
+.subnav a[aria-current=page]{border-bottom-color:var(--lar)}
+.seg-f button[aria-pressed=true]{background:var(--ink);color:var(--bg)}
+.btn.pri{background:var(--lar);border-color:var(--lar);color:#141414;font-weight:700}
+.btn.pri:hover{opacity:1;background:#ff6e3a;border-color:#ff6e3a}
+.btn.pri:active{background:#f04d12}
+.hub .logo-m{background:var(--lar);color:#141414}
+#h-ini{display:flex;align-items:baseline;flex-wrap:wrap;gap:4px 20px;max-width:none}
+.hero-n{font-size:clamp(76px,9vw,124px);line-height:.82;letter-spacing:-.045em;color:var(--lar);font-variant-numeric:tabular-nums}
+.hero-t{flex:1 1 280px}
+.vivo.on{color:var(--ink)}
+.vivo.on i{background:var(--lar);animation:pulso 1.6s ease-out infinite}
+@keyframes pulso{0%{box-shadow:0 0 0 0 rgba(255,90,31,.55)}100%{box-shadow:0 0 0 9px rgba(255,90,31,0)}}
+.bandeja.alvo .bc{color:var(--lar-t)}
+.cart{transition:border-color var(--m15) ease-out,box-shadow var(--m2) ease-out,opacity var(--m15) ease-out}
+.cart:hover{border-color:var(--lar);box-shadow:0 14px 30px -16px rgba(20,20,20,.35)}
+.cart:hover h3{color:var(--ink)}
+.lr{transition:background-color var(--m15) ease-out}
+.lr:hover .ch{color:var(--lar-t)}
+.situ button:hover b{color:var(--lar-t)}
+.situ b{transition:color var(--m15) ease-out}
+.etapas-w li.feita::before,.etapas-w li.atual::before{background:var(--lar)}
+.g-linha.anima{stroke-dasharray:1;stroke-dashoffset:1;animation:desenha 900ms var(--eo) forwards}
+@keyframes desenha{to{stroke-dashoffset:0}}
+.fig{cursor:crosshair}
+.tela.ativa{animation:none}
+.tela.entra :is(.cab,.subnav,.bloco,.col,.linhas>li,.linha-f,.barra-q,.etapas-w,.form-w,.auth-lado,.auth,.grupo,.situ button,.trilho,.cons-top,.passos-x){animation:entra 380ms var(--eo) both;animation-delay:calc(var(--i,0) * 50ms)}
+@keyframes entra{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+::selection{background:var(--lar);color:#141414}
+:focus-visible{outline-color:var(--lar)}
+.st-enc{color:var(--ink)}
+@media(max-width:600px){.cab-acoes{flex-wrap:wrap}.cab-acoes .btn.pri{flex:1 0 100%;order:-1}.cab-acoes .btn{flex:1 1 0}.cab-acoes .btn:not(.pri):has(> svg:only-child){flex:0 0 46px;padding:0}}
 </style>
 <div class="toast" id="toast" role="status" aria-live="polite"><svg class="ic"><use href="#i-check"/></svg><span id="toastTxt"></span><button type="button" id="toastDesf" hidden>Desfazer</button></div>
 
@@ -929,7 +963,7 @@ const linhaProc = (p, extra="") => `<li><button type="button" class="lr${p.id===
 function rInicio(){
   const n = processos.length, abertos = processos.filter(p=>!p.concluido), rev = abertos.filter(p=>!p.setor).length;
   const hoje = new Date().toLocaleDateString("pt-BR",{weekday:"long",day:"numeric",month:"long"});
-  $("h-ini").textContent = n===1 ? "1 processo chegou hoje" : `${n} processos chegaram hoje`;
+  $("h-ini").innerHTML = `<span class="hero-n">${n}</span><span class="hero-t">${n===1 ? "processo chegou hoje" : "processos chegaram hoje"}</span>`;
   $("iniSub").textContent = `${hoje[0].toUpperCase()+hoje.slice(1)}. ${rev ? `${pl(rev,"espera","esperam")} uma pessoa decidir o setor.` : "Nenhum esperando revisão humana."}`;
   const cnt = st => abertos.filter(p=>statusDe(p)===st).length;
   $("rzTot").textContent = n; $("rzAb").textContent = abertos.length;
@@ -957,6 +991,7 @@ function destacar(){
   $("grafTodos").hidden = !setorGraf;
   desenharGrafico();
 }
+let grafFoco = null, grafAnimar = false;
 function desenharGrafico(){
   const s = $("graf"); const W = s.clientWidth, H = s.clientHeight;
   const gs = setorPrev !== undefined ? setorPrev : setorGraf, gm = gs ? (gs==="revisao" ? REV : SETORES[gs]) : null;
@@ -975,21 +1010,24 @@ function desenharGrafico(){
     d += ` C${p1[0]+(p2[0]-p0[0])/6},${p1[1]+(p2[1]-p0[1])/6} ${p2[0]-(p3[0]-p1[0])/6},${p2[1]-(p3[1]-p1[1])/6} ${p2[0]},${p2[1]}`;
   }
   const base = H-b, area = `${d} L${pts.at(-1)[0]},${base} L${pts[0][0]},${base} Z`;
-  let iMax = 0; cont.forEach((v,i)=>{ if (v>=cont[iMax]) iMax = i; });
-  const [mx,my] = pts[iMax], lab = pl(cont[iMax],"processo","processos"), lw = lab.length*7+22;
+  let iMax = 0; cont.forEach((v,i)=>{ if (v>=cont[iMax]) iMax = i; }); if (grafFoco!==null) iMax = Math.min(grafFoco, cont.length-1);
+  s._pts = pts; const anima = grafAnimar; grafAnimar = false;
+  const [mx,my] = pts[iMax], lab = pl(cont[iMax],"processo","processos"), lw = (lab.length+7)*7+22;
   const tx = Math.min(Math.max(mx-lw/2,0),W-lw);
   s.setAttribute("aria-label", (gm ? `${gm.nome}, p` : "P") + "rocessos recebidos por hora: " + horas.map((h,i)=>`${h.getHours()}h ${cont[i]}`).join(", "));
   s.innerHTML = `
     <line x1="${l}" x2="${W-r}" y1="${base}" y2="${base}" stroke="var(--linha)" stroke-width="1.5"/>
     <path d="${area}" fill="${corS}"/>
-    <path d="${d}" fill="none" stroke="${cor}" stroke-width="3" stroke-linecap="round"/>
+    <path d="${d}" fill="none" stroke="${cor}" stroke-width="3" stroke-linecap="round" pathLength="1" class="${anima?"g-linha anima":"g-linha"}"/>
     <line x1="${mx}" x2="${mx}" y1="${my}" y2="${base}" stroke="${cor}" stroke-width="1.5" stroke-dasharray="3 4"/>
     ${pts.map((p,i)=>`<circle cx="${p[0]}" cy="${p[1]}" r="${i===iMax?6:4}" fill="${i===iMax?cor:"var(--bg)"}" stroke="${cor}" stroke-width="2.5"/>`).join("")}
-    <rect x="${tx}" y="${my-38}" width="${lw}" height="26" rx="4" fill="var(--escuro)"/>
-    <text x="${tx+lw/2}" y="${my-21}" text-anchor="middle" font-size="12" font-weight="700" fill="#fff" font-family="inherit">${lab}</text>
+    <rect x="${tx}" y="${my-38}" width="${lw}" height="26" rx="13" fill="var(--escuro)"/>
+    <text x="${tx+lw/2}" y="${my-21}" text-anchor="middle" font-size="12" font-weight="700" fill="#fff" font-family="inherit">${lab} às ${horas[iMax].getHours()}h</text>
     ${horas.map((h,i)=>`<text x="${pts[i][0]}" y="${H-6}" text-anchor="middle" font-size="13" fill="var(--ink3)" font-family="inherit">${h.getHours()}h</text>`).join("")}`;
 }
 const roGraf = new ResizeObserver(()=>desenharGrafico()); roGraf.observe($("graf"));
+$("graf").parentElement.addEventListener("pointermove", e=>{ const s = $("graf"), pts = s._pts; if (!pts) return; const x = e.clientX - s.getBoundingClientRect().left; let k = 0; pts.forEach((p,i)=>{ if (Math.abs(p[0]-x) < Math.abs(pts[k][0]-x)) k = i; }); if (k!==grafFoco){ grafFoco = k; desenharGrafico(); } });
+$("graf").parentElement.addEventListener("pointerleave", ()=>{ if (grafFoco===null) return; grafFoco = null; desenharGrafico(); });
 $("leg").addEventListener("click", e=>{ const b = e.target.closest("[data-gset]"); if (!b) return; setorGraf = setorGraf===b.dataset.gset ? null : b.dataset.gset; setorPrev = undefined; destacar(); });
 $("leg").addEventListener("pointerover", e=>{ const b = e.target.closest("[data-gset]"); if (!b || e.pointerType==="touch" || setorPrev===b.dataset.gset) return; setorPrev = b.dataset.gset; destacar(); });
 $("leg").addEventListener("pointerleave", ()=>{ if (setorPrev===undefined) return; setorPrev = undefined; destacar(); });
@@ -1467,6 +1505,23 @@ function avisar(m, desfazer){
 $("toastDesf").addEventListener("click", ()=>{ const f = desfazerAtual; desfazerAtual = null; if (f) f(); });
 
 const ROTAS = {inicio:["painel","inicio"],recentes:["painel","recentes"],pendencias:["painel","pendencias"],indicadores:["painel","indicadores"],triagem:["triagem"],setores:["setores"],consulta:["consulta"],auditoria:["gestao","auditoria"],regras:["gestao","regras"],entrar:["entrar"],cadastro:["cadastro"],senha:["senha"]};
+const ENTRA = ".cab,.subnav,.bloco,.col,.linhas>li,.linha-f,.barra-q,.etapas-w,.form-w,.auth-lado,.auth,.grupo,.situ button,.trilho,.cons-top,.passos-x";
+let entraT;
+function entrarTela(sec){
+  if (!sec) return;
+  sec.classList.remove("entra"); void sec.offsetWidth;
+  let i = 0;
+  sec.querySelectorAll(ENTRA).forEach(el=>{ if (el.closest(".painel:not(.ativo)")) return; el.style.setProperty("--i", Math.min(i++, 9)); });
+  sec.classList.add("entra");
+  clearTimeout(entraT); entraT = setTimeout(()=>sec.classList.remove("entra"), 900);
+  sec.querySelectorAll(".hero-n,.situ b").forEach(contar);
+}
+function contar(el){
+  const alvo = parseInt(el.textContent, 10); if (isNaN(alvo) || alvo < 2 || matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+  const t0 = performance.now(), dur = 700;
+  const passo = t => { const k = Math.min(1, (t-t0)/dur), v = Math.round(alvo*(1-Math.pow(1-k,3))); if (el.isConnected && parseInt(el.textContent,10) <= alvo) el.textContent = v; if (k<1) requestAnimationFrame(passo); else el.textContent = alvo; };
+  el.textContent = 0; requestAnimationFrame(passo);
+}
 function rota(){
   let h = location.hash.slice(1); if (!ROTAS[h]) h = "inicio";
   if (!usuario && !PUBLICAS.includes(h)) { location.replace("#entrar"); h = "entrar"; }
@@ -1485,8 +1540,9 @@ function rota(){
   if ($("dlgResumo").open) $("dlgResumo").close();
   if (!desfazerAtual) $("toast").classList.remove("v");
   fecharPops(); rSel(); window.scrollTo(0,0);
+  entrarTela($("t-"+tela));
   if (h==="inicio") requestAnimationFrame(()=>palcoIni.render());
-  if (h==="indicadores") requestAnimationFrame(desenharGrafico);
+  if (h==="indicadores") { grafAnimar = true; requestAnimationFrame(desenharGrafico); }
   if (h==="triagem" && !animando) requestAnimationFrame(()=>palcoTri.render());
   agendar();
 }
