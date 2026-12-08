@@ -1,0 +1,53 @@
+/* =====================================================================
+   ROTA · Design system
+   Tokens semânticos. Nenhum componente usa cor literal fora daqui.
+   Escala de espaço: múltiplos de 4. Raios: 4 (controles), 6 (painéis), 8 (diálogos).
+   ===================================================================== */
+:root{
+  color-scheme: light;
+  /* Marca institucional */
+  --azul-900:#14283F; --azul-700:#294B6A; --azul-500:#356D9B; --azul-100:#DCE7F1; --azul-50:#EEF3F8;
+  /* Superfícies e texto */
+  --fundo:#F3F5F7; --sup:#FFFFFF; --sup-2:#F7F9FA; --sup-3:#EEF1F4;
+  --borda:#DFE4EA; --borda-forte:#C5CED8;
+  --texto:#202B38; --texto-2:#5E6B7B; --texto-3:#8893A1;
+  --interacao:var(--azul-500); --interacao-forte:var(--azul-700); --foco:#356D9B;
+  /* Semânticas: cor de destaque, fundo suave, texto legível sobre fundo suave */
+  --sucesso:#247A62; --sucesso-bg:#E5F1EC; --sucesso-tx:#1C624E;
+  --atencao:#B87A24; --atencao-bg:#FAF0DF; --atencao-tx:#7E5213;
+  --erro:#B44848;    --erro-bg:#F8E7E7;    --erro-tx:#943636;
+  --info:#3976A8;    --info-bg:#E6EFF7;    --info-tx:#2C5F88;
+  --neutro-bg:#EEF1F4; --neutro-tx:#4D5968;
+  /* Setores: tons sóbrios, usados em marcadores e barras, nunca como fundo de área */
+  --s-adm:#4F5D95; --s-com:#2F7A73; --s-fis:#9A6424; --s-cad:#84497A; --s-rev:#B87A24;
+  /* Navegação lateral */
+  --lat-bg:#14283F; --lat-tx:#C9D5E2; --lat-tx-forte:#FFFFFF; --lat-ativo:#22405F; --lat-borda:#22384F;
+  /* Tipografia */
+  --fonte:"IBM Plex Sans",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;
+  --fonte-mono:"IBM Plex Mono",ui-monospace,"SFMono-Regular",Menlo,Consolas,monospace;
+  --t-titulo:22px; --t-secao:16px; --t-sub:14px; --t-corpo:14px; --t-rotulo:13px; --t-meta:12px; --t-num:28px;
+  /* Espaço, geometria, elevação, movimento */
+  --e1:4px; --e2:8px; --e3:12px; --e4:16px; --e5:20px; --e6:24px; --e8:32px; --e10:40px; --e12:48px;
+  --r-ctl:4px; --r-pnl:6px; --r-dlg:8px;
+  --sombra-1:0 1px 2px rgba(16,24,40,.05);
+  --sombra-2:0 12px 32px rgba(16,24,40,.14),0 2px 6px rgba(16,24,40,.06);
+  --m-rapido:120ms; --m-medio:180ms; --curva:cubic-bezier(.2,.7,.2,1);
+  --lat-largura:248px; --lat-recolhida:64px; --topo-altura:64px;
+}
+:root[data-theme=dark]{
+  color-scheme: dark;
+  --azul-100:#1E3550; --azul-50:#172A40;
+  --fundo:#0E1621; --sup:#152130; --sup-2:#192739; --sup-3:#1E2E42;
+  --borda:#253649; --borda-forte:#34495F;
+  --texto:#E4EAF1; --texto-2:#A3B0BF; --texto-3:#7A8797;
+  --interacao:#6FA3CF; --interacao-forte:#8DB8DC; --foco:#8DB8DC;
+  --sucesso:#4FAF8F; --sucesso-bg:#17312A; --sucesso-tx:#7FCFB3;
+  --atencao:#D49A48; --atencao-bg:#33280F; --atencao-tx:#E8B873;
+  --erro:#D97070;    --erro-bg:#3A1C1F;    --erro-tx:#F0A0A0;
+  --info:#6FA3CF;    --info-bg:#162B40;    --info-tx:#9CC2E3;
+  --neutro-bg:#1E2E42; --neutro-tx:#B7C3D0;
+  --s-adm:#8E9AD0; --s-com:#5FB3AA; --s-fis:#D49A5A; --s-cad:#C58AB9; --s-rev:#D49A48;
+  --lat-bg:#0A1320; --lat-tx:#A9B8C8; --lat-ativo:#16263A; --lat-borda:#18273A;
+  --sombra-1:0 1px 2px rgba(0,0,0,.3);
+  --sombra-2:0 12px 32px rgba(0,0,0,.5),0 2px 6px rgba(0,0,0,.3);
+}
