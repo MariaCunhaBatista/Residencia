@@ -234,7 +234,7 @@ p,h1,h2,h3{margin:0}p{text-wrap:pretty}h1{font-family:"Manrope",system-ui,sans-s
 
   <div class="painel" id="p-inicio">
     <div class="cab">
-      <div><h1 id="h-ini">Processos de hoje</h1><p class="sub" id="iniSub"></p></div>
+      <div class="ini-tit"><h1 id="h-ini" class="sr">Processos de hoje</h1><p class="sub" id="iniSub"></p></div>
       <div class="cab-acoes">
         <button class="btn so-ic" type="button" id="btnResumo" hidden aria-haspopup="dialog" aria-label="Ver resumo de hoje" title="Resumo de hoje"><svg class="ic"><use href="#i-resumo"/></svg></button>
         <button class="btn" type="button" id="btnVivo" aria-pressed="true"><svg class="ic"><use href="#i-pausa"/></svg><span>Pausar entradas</span></button>
@@ -957,6 +957,13 @@ input[type=range]:disabled{opacity:.45;cursor:not-allowed}
 .auth{margin:0}
 @media(max-width:900px){.auth-w{grid-template-columns:minmax(0,1fr);justify-items:center;align-items:start;min-height:0;padding-top:24px}.auth{max-width:440px}}
 #t-cadastro .auth-w{align-items:start;padding-top:8px}#t-cadastro .auth-lado{position:sticky;top:96px;align-self:start}
+/* Início compacto: data e ações na linha das abas */
+#t-painel{position:relative}
+#p-inicio>.cab{position:absolute;top:0;right:0;height:44px;margin:0;display:flex;align-items:center;gap:16px}
+#p-inicio>.cab .ini-tit .sub{margin:0;font-size:14px;color:var(--ink3);white-space:nowrap}
+#p-inicio>.cab .btn{min-height:36px}
+@media(max-width:1000px){#p-inicio>.cab .ini-tit{display:none}}
+@media(max-width:760px){#p-inicio>.cab{position:static;height:auto;margin-bottom:20px}#p-inicio>.cab .btn{flex:1}}
 </style>
 <div class="toast" id="toast" role="status" aria-live="polite"><svg class="ic"><use href="#i-check"/></svg><span id="toastTxt"></span><button type="button" id="toastDesf" hidden>Desfazer</button></div>
 
@@ -1160,7 +1167,7 @@ function rInicio(){
     const pts = hs.map((v,i)=>`${(i/7*118+1).toFixed(1)},${(30-v/mx*26).toFixed(1)}`);
     $("kSpark").innerHTML = `<polyline points="${pts.join(" ")} 119,32 1,32" fill="var(--sup2)" stroke="none"/><polyline points="${pts.join(" ")}" fill="none" stroke="var(--ink2)" stroke-width="1.5" vector-effect="non-scaling-stroke" stroke-linejoin="round"/>`; } $("kEnc").textContent = qst("Encaminhado"); $("kPen").textContent = qst("Pendente de documentos"); $("kRev").textContent = qst("Aguardando revisão humana");
   $("ultimos").innerHTML = processos.slice(-5).reverse().map(p=>linhaProc(p)).join("");
-  $("iniSub").textContent = `${hoje[0].toUpperCase()+hoje.slice(1)}. ${rev ? `${pl(rev,"processo aguarda","processos aguardam")} revisão humana para definir o setor.` : "Nenhum processo aguardando revisão humana."}`;
+  $("iniSub").textContent = hoje[0].toUpperCase()+hoje.slice(1);
   const cnt = st => abertos.filter(p=>statusDe(p)===st).length;
   $("rzTot").textContent = n; $("rzAb").textContent = abertos.length;
   $("rzEnc").textContent = cnt("Encaminhado"); $("rzPen").textContent = cnt("Pendente de documentos"); $("rzRev").textContent = cnt("Aguardando revisão humana");
