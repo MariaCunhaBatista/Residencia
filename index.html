@@ -18,10 +18,10 @@
 --bg:light-dark(#f5f5f4,#0f0f10);--sup:light-dark(#fff,#18181b);--sup2:light-dark(#f0f0ee,#222225);--linha:light-dark(#e4e4e1,#2a2a2e);--linha2:light-dark(#cfcfcb,#3a3a3f);
 --ink:light-dark(#141414,#f2f2f2);--ink2:light-dark(#474747,#bdbdbd);--ink3:light-dark(#5c5c5c,#949494);
 --lar:var(--ink);--lar-t:var(--ink);--pri:light-dark(#18181b,#f4f4f5);--pri-b:light-dark(#18181b,#f4f4f5);--pri-s:light-dark(#ececea,#2a2a2d);--sobre-pri:light-dark(#fff,#18181b);--escuro:light-dark(#1c1c1e,#2a2a2e);
---adm:#7c5cff;--adm-s:light-dark(#efebff,#262046);--adm-t:light-dark(#5434d4,#bcaeff);
---com:#12b76a;--com-s:light-dark(#e3f8ee,#11301f);--com-t:light-dark(#087443,#71e0aa);
---fis:#f59e0b;--fis-s:light-dark(#fef3dc,#33270c);--fis-t:light-dark(#8a4b00,#f8c565);
---cad:#ec4899;--cad-s:light-dark(#fde7f1,#3a1428);--cad-t:light-dark(#b0115f,#f59ac6);
+--adm:#5b6bb5;--adm-s:light-dark(#eceff8,#1f2540);--adm-t:light-dark(#3f4c8f,#aeb8e6);
+--com:#2f8f7f;--com-s:light-dark(#e4f2ef,#13302a);--com-t:light-dark(#1f6b5e,#7fd0c0);
+--fis:#c08a2e;--fis-s:light-dark(#f8efdd,#33280f);--fis-t:light-dark(#80571a,#e8c27a);
+--cad:#a0577f;--cad-s:light-dark(#f5e8ef,#36172a);--cad-t:light-dark(#7f3d62,#e3a8c8);
 --rev:#64748b;--rev-s:light-dark(#eaeef4,#21283c);--rev-t:light-dark(#3d4b63,#b9c3d6);
 --alta-s:light-dark(#feeceb,#3a1614);--alta-t:light-dark(#b42318,#f6877d);
 --sh:light-dark(rgba(0,0,0,.07),rgba(0,0,0,.45));
@@ -254,7 +254,7 @@ p,h1,h2,h3{margin:0}p{text-wrap:pretty}h1{font-family:"Manrope",system-ui,sans-s
       </section>
       </dialog>
     <ul class="kpis" aria-label="Números de hoje">
-      <li><a class="kpi" href="#recentes"><span>Recebidos hoje</span><b id="kTot">0</b></a></li>
+      <li><a class="kpi" href="#recentes"><span>Recebidos hoje</span><b id="kTot">0</b><svg class="spark" id="kSpark" viewBox="0 0 120 32" preserveAspectRatio="none" aria-hidden="true"></svg></a></li>
       <li><a class="kpi" href="#setores"><span>Encaminhados</span><b id="kEnc">0</b></a></li>
       <li><a class="kpi" href="#pendencias"><span>Pendentes de documentos</span><b id="kPen">0</b></a></li>
       <li><a class="kpi" href="#pendencias"><span>Em revisão humana</span><b id="kRev">0</b></a></li>
@@ -397,6 +397,7 @@ details.tec .sub{font-size:13px;font-weight:600}
         <li><button type="button" data-etp="3"><span>3</span>Documentos</button></li>
         <li><button type="button" data-etp="4"><span>4</span>Revisar</button></li>
       </ol>
+    <div class="tri-grade">
     <div class="form-w">
     <form id="formTri" novalidate>
       <section class="etp" data-etp="1" aria-labelledby="h-etp1">
@@ -424,6 +425,11 @@ details.tec .sub{font-size:13px;font-weight:600}
         <button class="btn pri" id="btnTriar" type="submit"><span>Continuar</span></button>
       </div>
     </form>
+    </div>
+    <aside class="analise" aria-labelledby="hAnal">
+      <div class="an-cab"><h2 id="hAnal">Análise em tempo real</h2><p>Prévia da classificação enquanto você preenche. Nada é registrado antes de confirmar.</p></div>
+      <div id="anCorpo" aria-live="polite"></div>
+    </aside>
     </div>
   </div>
   <div id="triRes" hidden>
@@ -837,6 +843,50 @@ h1{font-size:clamp(28px,2.8vw,36px)}
 .kw-conf button{min-height:28px;padding:0 10px;border:1px solid var(--linha2);border-radius:6px;background:var(--sup);color:var(--ink);font:inherit;font-size:13px;font-weight:600;cursor:pointer}
 .kw-conf .rm-ok{border-color:var(--alta-t);color:var(--alta-t)}
 @media(max-width:600px){.nav a{padding:0 8px;font-size:14px}.nav{gap:0}}
+
+/* ===== Elevação: produto moderno, mesma estrutura ===== */
+h1{font-size:clamp(26px,2.3vw,32px);letter-spacing:-.02em;font-weight:700}
+.cab,.trilho{margin-bottom:24px!important}
+.sub{color:var(--ink2)}
+.kpi{position:relative}
+.kpi .spark{position:absolute;right:20px;bottom:18px;width:42%;max-width:160px;height:34px}
+.kpi b{letter-spacing:-.03em}
+.cart-topo .num{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.cart-topo .pr{flex:none}
+.col-cab{border-bottom-width:1px!important}
+.tri-grade{display:grid;grid-template-columns:minmax(0,1fr) 340px;gap:24px;align-items:start}
+@media(max-width:1060px){.tri-grade{grid-template-columns:minmax(0,1fr)}}
+.analise{position:sticky;top:96px;background:var(--sup);border:1px solid var(--linha);border-radius:10px;overflow:hidden}
+.an-cab{padding:18px 20px 14px;border-bottom:1px solid var(--linha)}
+.an-cab h2{font-size:16px;font-weight:700}
+.an-cab p{margin-top:4px;font-size:13px;color:var(--ink2)}
+#anCorpo{display:grid}
+.an-vazio{padding:20px;font-size:14px;color:var(--ink2)}
+.an-bloco{padding:14px 20px;border-bottom:1px solid var(--linha);display:grid;gap:8px}
+.an-linha{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.an-rot{font-size:12px;font-weight:600;color:var(--ink2)}
+.an-linha .an-rot{flex-basis:100%}
+.an-setor{display:inline-flex;align-items:center;gap:8px;font-size:17px;font-weight:700}
+.an-setor .pt{width:10px;height:10px;border-radius:3px;background:var(--c)}
+.an-conf{display:grid;grid-template-columns:auto minmax(0,1fr);gap:14px;align-items:center}
+.an-conf b{font-size:26px;font-weight:700;letter-spacing:-.02em;font-variant-numeric:tabular-nums;min-width:58px}
+.an-barra{position:relative;height:8px;border-radius:4px;background:var(--sup2)}
+.an-barra i{position:absolute;inset:0 auto 0 0;border-radius:4px;background:var(--ink);transition:width var(--m2) ease-out}
+.an-barra.baixa i{background:var(--fis)}
+.an-barra::after{content:"";position:absolute;left:var(--lim);top:-4px;bottom:-4px;width:2px;border-radius:1px;background:var(--ink2)}
+.an-nota{font-size:12px;color:var(--ink2)}
+.an-setores{list-style:none;margin:0;padding:0;display:grid;gap:10px}
+.an-setores li{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:4px 10px;font-size:13px}
+.an-setores b{font-variant-numeric:tabular-nums}
+.an-mini{grid-column:1/-1;height:4px;border-radius:2px;background:var(--sup2);overflow:hidden}
+.an-mini i{display:block;height:100%;background:var(--c);border-radius:2px;transition:width var(--m2) ease-out}
+.an-termos{grid-column:1/-1;font-size:12px;color:var(--ink2)}
+.an-decisao{padding:14px 20px;font-size:14px;font-weight:600}
+.an-decisao.auto{background:var(--com-s);color:var(--com-t)}
+.an-decisao.rev{background:var(--fis-s);color:var(--fis-t)}
+.cart-meio{display:flex;align-items:center;gap:10px;margin-top:8px}
+.cart-conf{margin-left:auto;display:inline-flex;align-items:center;gap:6px;font-size:12px;font-weight:600;color:var(--ink2);font-variant-numeric:tabular-nums}
+.cart-conf .an-barra{width:48px;height:4px}.cart-conf .an-barra::after{top:-2px;bottom:-2px}
 </style>
 <div class="toast" id="toast" role="status" aria-live="polite"><svg class="ic"><use href="#i-check"/></svg><span id="toastTxt"></span><button type="button" id="toastDesf" hidden>Desfazer</button></div>
 
@@ -1031,7 +1081,10 @@ function rInicio(){
   const hoje = new Date().toLocaleDateString("pt-BR",{weekday:"long",day:"numeric",month:"long"});
   $("h-ini").textContent = "Visão de hoje";
   const qst = st => abertos.filter(p=>statusDe(p)===st).length;
-  $("kTot").textContent = n; $("kEnc").textContent = qst("Encaminhado"); $("kPen").textContent = qst("Pendente de documentos"); $("kRev").textContent = qst("Aguardando revisão humana");
+  $("kTot").textContent = n;
+  { const ag = new Date(), hs = Array.from({length:8},(_,i)=>{ const d = new Date(ag); d.setMinutes(0,0,0); d.setHours(d.getHours()-7+i); return processos.filter(p=>p.criado>=d && p.criado<new Date(d.getTime()+3600000)).length; }), mx = Math.max(1,...hs);
+    const pts = hs.map((v,i)=>`${(i/7*118+1).toFixed(1)},${(30-v/mx*26).toFixed(1)}`);
+    $("kSpark").innerHTML = `<polyline points="${pts.join(" ")} 119,32 1,32" fill="var(--sup2)" stroke="none"/><polyline points="${pts.join(" ")}" fill="none" stroke="var(--ink2)" stroke-width="1.5" vector-effect="non-scaling-stroke" stroke-linejoin="round"/>`; } $("kEnc").textContent = qst("Encaminhado"); $("kPen").textContent = qst("Pendente de documentos"); $("kRev").textContent = qst("Aguardando revisão humana");
   $("ultimos").innerHTML = processos.slice(-5).reverse().map(p=>linhaProc(p)).join("");
   $("iniSub").textContent = `${hoje[0].toUpperCase()+hoje.slice(1)}. ${rev ? `${pl(rev,"processo aguarda","processos aguardam")} revisão humana para definir o setor.` : "Nenhum processo aguardando revisão humana."}`;
   const cnt = st => abertos.filter(p=>statusDe(p)===st).length;
@@ -1137,8 +1190,26 @@ document.addEventListener("visibilitychange", agendar);
 /* ================= Triagem em duas etapas ================= */
 $("chips").innerHTML = EXEMPLOS.map((e,i)=>`<button type="button" class="chip" data-ex="${i}" aria-pressed="false">${esc(e.r)}</button>`).join("");
 $("fDocs").innerHTML = TODOS_DOCS.map(d=>`<label class="dchip"><input class="sr" type="checkbox" value="${esc(d)}">${ico("i-check")}${esc(d)}</label>`).join("");
+function rAnalise(){
+  const ti = $("fTitulo").value, tx = $("fTexto").value, el = $("anCorpo"); if (!el) return;
+  if (!ti.trim() && !tx.trim()){ el.innerHTML = `<p class="an-vazio">Preencha o título e o texto do requerimento, ou escolha um exemplo, para ver o setor sugerido, o índice de confiança e a prioridade.</p>`; return; }
+  const a = triar(ti, tx), t = norm(ti+"\n"+tx), lim = Math.round(cfg.min*100);
+  const porSetor = ORDEM.map(id=>[id, SETORES[id].palavras.filter(w=>contem(t,norm(w)))]);
+  const tot = porSetor.reduce((n,[,l])=>n+l.length,0), maxN = Math.max(1,...porSetor.map(([,l])=>l.length));
+  const sug = a.sugestao ? SETORES[a.sugestao] : null;
+  el.innerHTML = `
+    <div class="an-bloco"><span class="an-rot">Setor sugerido</span>${sug ? `<b class="an-setor c-${sug.cor}"><i class="pt"></i>${esc(sug.nome)}</b>` : `<b class="an-setor">Nenhum termo reconhecido</b>`}</div>
+    <div class="an-bloco"><span class="an-rot">Índice de confiança</span>
+      <div class="an-conf"><b>${tot ? a.conf+"%" : "—"}</b><span class="an-barra${a.revisao?" baixa":""}" style="--lim:${lim}%"><i style="width:${tot?a.conf:0}%"></i></span></div>
+      <p class="an-nota">${!tot ? "Sem termos, o processo vai para revisão humana." : a.revisao ? `Abaixo do mínimo de ${lim}%: vai para revisão humana.` : `Igual ou acima do mínimo de ${lim}%: encaminhamento automático.`}</p></div>
+    <div class="an-bloco"><span class="an-rot">Palavras-chave por setor</span>
+      <ul class="an-setores">${porSetor.map(([id,l])=>`<li class="c-${SETORES[id].cor}"><span>${esc(SETORES[id].nome)}</span><b>${l.length}</b><span class="an-mini"><i style="width:${l.length/maxN*100}%"></i></span>${l.length ? `<span class="an-termos">${l.map(esc).join(", ")}</span>` : ""}</li>`).join("")}</ul></div>
+    <div class="an-bloco an-linha"><span class="an-rot">Prioridade</span>${tagPrio(a.prio)}${a.motivos.length ? `<span class="an-nota">${esc(a.motivos.join("; "))}</span>` : ""}</div>
+    <div class="an-decisao ${a.revisao?"rev":"auto"}">${a.revisao ? "Decisão prevista: revisão humana" : `Decisão prevista: encaminhar para ${esc(sug.nome)}`}</div>`;
+}
+$("formTri").addEventListener("input", rAnalise);
 $("chips").addEventListener("click", ev=>{
-  const c = ev.target.closest("[data-ex]"); if (!c) return;
+  const c = ev.target.closest("[data-ex]"); if (!c) return; setTimeout(rAnalise, 0);
   const e = EXEMPLOS[Number(c.dataset.ex)];
   document.querySelectorAll("#chips .chip").forEach(x=>x.setAttribute("aria-pressed", x===c));
   $("fTitulo").value = e.t; $("fInteressado").value = e.i; $("fTexto").value = e.x;
@@ -1192,7 +1263,7 @@ $("formTri").addEventListener("submit", async ev=>{
   avisar(`Processo ${p.numero} triado: ${statusDe(p).toLowerCase()}.`);
   animando = false; $("btnOutro").disabled = false;
 });
-$("btnOutro").addEventListener("click", ()=>{ $("formTri").reset(); document.querySelectorAll("#chips .chip").forEach(x=>x.setAttribute("aria-pressed","false")); maxEtapa = 1; etapaTri(1); irEtapa(1); });
+$("btnOutro").addEventListener("click", ()=>{ $("formTri").reset(); setTimeout(rAnalise, 0); document.querySelectorAll("#chips .chip").forEach(x=>x.setAttribute("aria-pressed","false")); maxEtapa = 1; etapaTri(1); irEtapa(1); });
 function mostrarResultado(p){
   const m = meta(p), fal = faltando(p), st = statusDe(p);
   $("triTit").textContent = p.setor ? `Encaminhado para ${m.nome}` : "Enviado para revisão humana";
@@ -1219,8 +1290,9 @@ function cartao(p){
   const tot = p.setor ? SETORES[p.setor].documentos.length : 0, ok = tot - faltando(p).length;
   return `<article class="cart${p.concluido?" fim":""}${sel.has(p.id)?" marcado":""}" draggable="${!p.concluido}" data-abrir="${p.id}" data-id="${p.id}" tabindex="0" aria-label="${esc(p.titulo)}, ${esc(statusDe(p))}">
     ${p.concluido ? "" : `<button type="button" class="sel" data-sel="${p.id}" aria-pressed="${sel.has(p.id)}" aria-label="Selecionar ${esc(p.numero)}">${ico("i-check")}</button>`}
-    <div class="cart-topo"><span class="num">${esc(p.numero)}</span>${tagPrio(p.prio)}</div>
+    <div class="cart-topo"><span class="num">${esc(p.numero)}</span></div>
     <h3>${esc(p.titulo)}</h3><p class="cart-int">${esc(p.interessado)}</p>
+    ${p.prio!=="Normal" || p.setor ? `<div class="cart-meio">${p.prio!=="Normal" ? tagPrio(p.prio) : ""}${p.conf ? `<span class="cart-conf" title="Índice de confiança da triagem"><span class="an-barra${p.conf/100 >= cfg.min ? "" : " baixa"}" style="--lim:${Math.round(cfg.min*100)}%"><i style="width:${p.conf}%"></i></span>${p.conf}%</span>` : ""}</div>` : ""}
     <div class="cart-pe">${tagSt(p)}${tot ? `<span class="dm${ok<tot?" falta":""}" title="${ok} de ${tot} documentos recebidos">${ico("i-doc")}${ok}/${tot}</span>` : ""}</div></article>`;
 }
 const NOMES_F = {alta:"Prioridade alta",pend:"Pendentes",enc:"Encaminhados",rev:"Em revisão",concl:"Concluídos visíveis"};
@@ -1645,7 +1717,7 @@ SEMENTE.forEach(e=>criar(e, new Date(agora - e.m*60000)));
 const lic = processos.find(p=>p.titulo==="Licença-prêmio");
 if (lic){ const q = new Date(agora-60*60000); lic.concluido = true; lic.hist.push({quando:q,txt:"Processo concluído pelo setor"}); log("CONCLUSAO",lic,"Concluído por <b>Administrativo</b>.",q); }
 auditoria.sort((a,b)=>b.quando-a.quando);
-rRegras(); rConta(); rTema(); irEtapa(1, true); atualizar(); rota();
+rRegras(); rConta(); rTema(); irEtapa(1, true); atualizar(); rota(); rAnalise();
 }
 </script>
 </body>
