@@ -7,12 +7,12 @@
 <meta name="claude:search" content="Protótipo navegável de um serviço de triagem de processos de uma secretaria da fazenda dentro de um API Center. Telas separadas para a mesa de protocolo ao vivo, processos recentes, pendências, indicadores, triagem em duas etapas, quadro de setores, consulta do contribuinte, auditoria e regras, além de entrar, cadastrar usuário e recuperar senha. Visual limpo em branco gelo, sem caixas, com menu no topo.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Public+Sans:wght@400;500;600;700;800&family=Source+Serif+4:opsz,wght@8..60,500;8..60,600&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 <style>
 /* VOICE: ferramenta de serviço público, calma e organizada; uma coisa por tela
    IDEA: a mesa de protocolo que se organiza sozinha: cada folha recebe o carimbo do setor e cai na bandeja
    PICTURE: o palco (Entrada, API Center, bandejas) é a imagem do produto; o resto é lista limpa
-   COLOUR and TYPE: fundo branco gelo, sem caixas; azul só para ação; uma cor suave por setor; Public Sans
+   COLOUR and TYPE: fundo branco gelo, sem caixas; azul só para ação; uma cor suave por setor; Manrope
    LAYOUT: menu no topo, subabas por área, coluna central para formulários, conteúdo direto no fundo */
 :root{color-scheme:light dark;
 --bg:light-dark(#f5f5f4,#0f0f10);--sup:light-dark(#fff,#18181b);--sup2:light-dark(#f0f0ee,#222225);--linha:light-dark(#e4e4e1,#2a2a2e);--linha2:light-dark(#cfcfcb,#3a3a3f);
@@ -29,8 +29,8 @@
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
 html{scrollbar-color:var(--linha2) var(--bg);transition:background-color var(--m2) ease}::selection{background:var(--pri-s);color:var(--ink)}
-body{margin:0;background:var(--bg);color:var(--ink);font-family:"Public Sans",system-ui,-apple-system,"Segoe UI",sans-serif;font-size:16px;line-height:1.55;overflow-x:clip;-webkit-font-smoothing:antialiased;caret-color:var(--pri);font-variant-numeric:tabular-nums}
-p,h1,h2,h3{margin:0}p{text-wrap:pretty}h1{font-family:"Source Serif 4",Georgia,serif;font-weight:600;font-size:clamp(30px,3.4vw,40px);line-height:1.1;letter-spacing:-.015em;text-wrap:balance}h2{font-size:18px;letter-spacing:-.01em}h3{font-size:15px}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:"Manrope",system-ui,-apple-system,"Segoe UI",sans-serif;font-size:16px;line-height:1.55;overflow-x:clip;-webkit-font-smoothing:antialiased;caret-color:var(--pri);font-variant-numeric:tabular-nums}
+p,h1,h2,h3{margin:0}p{text-wrap:pretty}h1{font-family:"Manrope",system-ui,sans-serif;font-weight:600;font-size:clamp(30px,3.4vw,40px);line-height:1.1;letter-spacing:-.015em;text-wrap:balance}h2{font-size:18px;letter-spacing:-.01em}h3{font-size:15px}
 .sub{color:var(--ink2);font-size:15px}.mono{letter-spacing:.01em}
 .ic{width:20px;height:20px;flex:none;fill:none;stroke:currentColor;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round}
 [hidden]{display:none!important}
@@ -191,7 +191,7 @@ p,h1,h2,h3{margin:0}p{text-wrap:pretty}h1{font-family:"Source Serif 4",Georgia,s
 .bloco.escuro{background:var(--escuro);color:#f2f2f2;display:flex;flex-direction:column}
 .bloco.escuro h2{font-size:18px;color:#f2f2f2}
 .rz-big{display:grid;grid-template-columns:auto 1fr auto 1fr;align-items:center;gap:6px 12px;margin:26px 0 22px;padding-bottom:22px;border-bottom:1px solid rgba(255,255,255,.14)}
-.rz-big b{font-family:"Source Serif 4",Georgia,serif;font-size:48px;font-weight:600;line-height:1}
+.rz-big b{font-family:"Manrope",system-ui,sans-serif;font-size:48px;font-weight:600;line-height:1}
 .rz-big span{font-size:13px;line-height:1.3;color:#b9b9b9}
 .rz-tiles{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
 .rz-t{display:grid;gap:2px;padding:14px 12px;border-radius:6px;background:rgba(255,255,255,.08);color:#f2f2f2;text-decoration:none;transition:background-color var(--m15) ease-out}
@@ -335,7 +335,7 @@ p,h1,h2,h3{margin:0}p{text-wrap:pretty}h1{font-family:"Source Serif 4",Georgia,s
 .etapas-w button span .ic{width:16px;height:16px;stroke-width:2.8}
 .etapas-w .atual button{color:var(--ink)}.etapas-w .atual button span{background:var(--pri-b);border-color:var(--pri-b);color:var(--sobre-pri)}
 .etapas-w .feita button{color:var(--ink2)}.etapas-w .feita button span{background:var(--pri-s);border-color:var(--pri-s);color:var(--pri)}
-.etp h2{font-family:"Source Serif 4",Georgia,serif;font-weight:600;font-size:24px;letter-spacing:-.01em}.etp>.dica{font-size:15px;margin-top:6px;color:var(--ink2)}
+.etp h2{font-family:"Manrope",system-ui,sans-serif;font-weight:600;font-size:24px;letter-spacing:-.01em}.etp>.dica{font-size:15px;margin-top:6px;color:var(--ink2)}
 .campos-2{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:0 24px}
 .form-w{max-width:none}
 .acoes-w{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-top:40px;padding-top:24px;border-top:1px solid var(--linha)}
@@ -628,7 +628,7 @@ input[type=range]{padding:0;border:0;background:none;accent-color:var(--pri);hei
 <style>
 .auth-w{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(32px,6vw,96px);align-items:start;min-height:calc(100vh - 200px)}
 .auth-lado{align-self:start;position:sticky;top:96px;display:flex;flex-direction:column;padding:8px 0 0;border-radius:0;background:none;border:0}
-.auth-lado b{display:block;font-family:"Source Serif 4",Georgia,serif;font-weight:600;font-size:clamp(30px,3vw,40px);line-height:1.1;letter-spacing:-.015em;color:var(--ink);text-wrap:balance;max-width:16ch}
+.auth-lado b{display:block;font-family:"Manrope",system-ui,sans-serif;font-weight:600;font-size:clamp(30px,3vw,40px);line-height:1.1;letter-spacing:-.015em;color:var(--ink);text-wrap:balance;max-width:16ch}
 .auth-lado p{margin-top:14px;color:var(--ink2);max-width:40ch}
 .auth-lado ol{margin:28px 0 0;padding-left:22px;display:grid;gap:14px;font-size:16px;color:var(--ink2);max-width:44ch}
 .auth-lado li::marker{font-weight:700;color:var(--pri)}
@@ -795,7 +795,7 @@ h1{font-size:clamp(28px,2.8vw,36px)}
 .kpi{display:grid;gap:6px;padding:18px 22px;color:var(--ink);text-decoration:none;transition:background-color var(--m15) ease-out}
 .kpi:hover{background:var(--sup2)}
 .kpi span{font-size:13px;font-weight:600;color:var(--ink2)}
-.kpi b{font-family:"Source Serif 4",Georgia,serif;font-size:40px;font-weight:600;line-height:1;letter-spacing:-.02em;font-variant-numeric:tabular-nums}
+.kpi b{font-family:"Manrope",system-ui,sans-serif;font-size:40px;font-weight:600;line-height:1;letter-spacing:-.02em;font-variant-numeric:tabular-nums}
 .painel-g{grid-template-columns:minmax(0,1.75fr) minmax(280px,1fr);margin-top:0}
 .apoio .linhas{margin:0;border-top:1px solid var(--linha)}
 .apoio .lr{grid-template-columns:44px minmax(0,1fr) auto}
@@ -811,7 +811,7 @@ h1{font-size:clamp(28px,2.8vw,36px)}
 .kpis-a button+button{border-left:1px solid var(--linha)!important}
 .kpis-a button:hover{background:var(--sup2)}
 .kpis-a span{font-size:13px;font-weight:600;color:var(--ink2)}
-.kpis-a b{font-family:"Source Serif 4",Georgia,serif;font-size:36px!important;font-weight:600;line-height:1}
+.kpis-a b{font-family:"Manrope",system-ui,sans-serif;font-size:36px!important;font-weight:600;line-height:1}
 @media(max-width:700px){.kpis-a{grid-template-columns:repeat(2,minmax(0,1fr))}.kpis-a button:nth-child(3){border-left:0!important}.kpis-a button:nth-child(n+3){border-top:1px solid var(--linha)!important}}
 
 /* Padrão 5 — Configuração: navegação de setores à esquerda, regras à direita */
