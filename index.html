@@ -824,6 +824,19 @@ h1{font-size:clamp(28px,2.8vw,36px)}
 .cfg-set .seg-set button{text-align:left}
 #grafTodos{display:none!important}
 .kpi,.kpis-a button{align-content:space-between}
+
+/* ux-audit: listas em superfície L1 com divisórias; contagem como texto simples */
+.linhas,.feed-a{background:var(--sup);border:1px solid var(--linha);border-radius:10px;overflow:hidden}
+.linhas>li:last-child>.lr,.linhas>li:last-child .lr,.feed-a>.ev:last-child{border-bottom:0}
+.lr{padding-left:16px;padding-right:16px}
+.ev{padding-left:16px;padding-right:16px}
+.aud-h{padding:0 2px}
+.aud-h .n{background:none;padding:0;font-weight:500;color:var(--ink2)}
+.apoio .linhas,.bloco .linhas{border:0;border-radius:0;border-top:1px solid var(--linha);background:none}
+.kw-conf{display:inline-flex;align-items:center;gap:6px;padding:4px 6px 4px 10px;border:1px solid var(--alta-t);border-radius:6px;font-size:13px}
+.kw-conf button{min-height:28px;padding:0 10px;border:1px solid var(--linha2);border-radius:6px;background:var(--sup);color:var(--ink);font:inherit;font-size:13px;font-weight:600;cursor:pointer}
+.kw-conf .rm-ok{border-color:var(--alta-t);color:var(--alta-t)}
+@media(max-width:600px){.nav a{padding:0 8px;font-size:14px}.nav{gap:0}}
 </style>
 <div class="toast" id="toast" role="status" aria-live="polite"><svg class="ic"><use href="#i-check"/></svg><span id="toastTxt"></span><button type="button" id="toastDesf" hidden>Desfazer</button></div>
 
@@ -1396,7 +1409,7 @@ function rRegras(){
   const s = SETORES[setorRegra];
   $("regSetor").innerHTML = `<div class="c-${s.cor}">
     <span class="rot">${pl(s.palavras.length,"palavra-chave","palavras-chave")}</span>
-    <div>${s.palavras.map((w,i)=>`<span class="kw">${esc(w)}<button type="button" data-rm="${setorRegra}:${i}" aria-label="Remover ${esc(w)}">${ico("i-x")}</button></span>`).join("")}</div>
+    <div>${s.palavras.map((w,i)=>rmPend===`${setorRegra}:${i}` ? `<span class="kw-conf" role="group" aria-label="Confirmar remoção">Remover "${esc(w)}" de ${esc(s.nome)}?<button type="button" class="rm-ok" data-rmok="${setorRegra}:${i}">Remover palavra-chave</button><button type="button" data-rmno>Cancelar</button></span>` : `<span class="kw">${esc(w)}<button type="button" data-rm="${setorRegra}:${i}" aria-label="Remover ${esc(w)}">${ico("i-x")}</button></span>`).join("")}</div>
     <form class="add" data-add="${setorRegra}"><input placeholder="Nova palavra-chave" aria-label="Nova palavra-chave para ${esc(s.nome)}"><button class="btn" type="submit">Adicionar</button></form>
     <div class="sec"><span class="rot">Documentos obrigatórios</span><ul class="docs-r">${s.documentos.map(d=>`<li>${esc(d)}</li>`).join("")}</ul></div></div>`;
 }
@@ -1408,9 +1421,12 @@ function rPrevia(){
   $("prevValor").textContent = `Com ${brl(cfg.valor)}, ${pl(nv,"processo","processos")} de hoje ${nv===1?"subiria":"subiriam"} de prioridade pelo valor.`;
 }
 $("segSet").addEventListener("click", e=>{ const b = e.target.closest("[data-rset]"); if (!b) return; setorRegra = b.dataset.rset; rRegras(); });
+let rmPend = null;
 $("regSetor").addEventListener("click", e=>{
-  const b = e.target.closest("[data-rm]"); if (!b) return;
-  const [id,i] = b.dataset.rm.split(":"), idx = Number(i), s = SETORES[id]; const w = s.palavras.splice(idx,1)[0];
+  const pedir = e.target.closest("[data-rm]"); if (pedir){ rmPend = pedir.dataset.rm; rRegras(); $("regSetor").querySelector("[data-rmno]")?.focus(); return; }
+  if (e.target.closest("[data-rmno]")){ const k = rmPend; rmPend = null; rRegras(); $("regSetor").querySelector(`[data-rm="${k}"]`)?.focus(); return; }
+  const b = e.target.closest("[data-rmok]"); if (!b) return; rmPend = null;
+  const [id,i] = b.dataset.rmok.split(":"), idx = Number(i), s = SETORES[id]; const w = s.palavras.splice(idx,1)[0];
   log("REGRA", null, `Removida a palavra <b>${esc(w)}</b> de ${esc(s.nome)}.`); rRegras(); rAud(); rPrevia();
   avisar(`Palavra "${w}" removida.`, ()=>{ s.palavras.splice(idx,0,w); log("DESFEITO", null, `Palavra <b>${esc(w)}</b> voltou para ${esc(s.nome)}.`); rRegras(); rAud(); avisar("Ação desfeita."); });
 });
@@ -1453,6 +1469,18 @@ $("popConta").addEventListener("click", e=>{
   if (e.target.closest("#btnSair")){ log("CONTA", null, `<b>${esc(usuario.nome)}</b> saiu.`); usuario = null; aoVivo = !reduz; fecharPops(); rConta(); location.hash = "entrar"; avisar("Você saiu."); return; }
   if (e.target.closest("a")) fecharPops();
 });
+const VALIDA = {
+  fTitulo:()=>validaEtapa(1), fTexto:()=>validaEtapa(2),
+  eEmail:()=>{ const v = $("eEmail").value.trim(); return erroCampo("eEmail", !v ? "Informe o e-mail institucional." : !emailOk(v) ? "Confira o e-mail: falta o @ ou o domínio." : ""); },
+  eSenha:()=>erroCampo("eSenha", $("eSenha").value ? "" : "Informe a senha."),
+  cNome:()=>erroCampo("cNome", $("cNome").value.trim().split(/\s+/).length>=2 ? "" : "Informe nome e sobrenome."),
+  cEmail:()=>erroCampo("cEmail", emailOk($("cEmail").value.trim()) ? "" : "Informe um e-mail válido."),
+  sEmail:()=>erroCampo("sEmail", emailOk($("sEmail").value.trim()) ? "" : "Informe o e-mail da conta."),
+  cSenha2:()=>erroCampo("cSenha2", !$("cSenha2").value ? "Repita a senha." : $("cSenha").value!==$("cSenha2").value ? "As senhas não são iguais." : "")
+};
+Object.entries(VALIDA).forEach(([id,fn])=>{ const el = $(id); if (!el) return;
+  el.addEventListener("input", ()=>{ el.dataset.mexeu = "1"; if (el.getAttribute("aria-invalid")==="true") fn(); });
+  el.addEventListener("blur", ()=>{ if (el.dataset.mexeu) fn(); }); });
 function erroCampo(id, msg){ const el = $(id+"Err"); if (el){ el.textContent = msg || ""; el.hidden = !msg; } $(id).setAttribute("aria-invalid", msg ? "true" : "false"); return !msg; }
 document.addEventListener("click", e=>{ const o = e.target.closest("[data-olho]"); if (!o) return; const inp = $(o.dataset.olho); const ver = inp.type==="password"; inp.type = ver ? "text" : "password"; o.setAttribute("aria-label", ver ? "Esconder senha" : "Mostrar senha"); });
 $("formEntrar").addEventListener("submit", e=>{
