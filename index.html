@@ -984,7 +984,8 @@ input[type=range]:disabled{opacity:.45;cursor:not-allowed}
 main:has(#t-painel.ativa #p-inicio.ativo){padding-top:16px!important;padding-bottom:24px!important}
 #t-painel:has(#p-inicio.ativo)>.subnav{margin-bottom:16px}
 #p-inicio .kpis{margin-bottom:16px}
-#p-inicio .painel-g{margin-top:0}
+#p-inicio .painel-g{margin-top:0;grid-template-columns:minmax(0,1fr)}
+#p-inicio .painel-g>.apoio{padding-left:0!important;border-left:0!important}
 /* cartões crescem com o texto */
 #quadro .col-corpo{gap:10px}
 #quadro .cart{padding:16px 16px 14px;border:1px solid var(--linha);border-radius:10px;height:auto}
