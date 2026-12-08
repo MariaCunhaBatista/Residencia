@@ -265,19 +265,19 @@ p,h1,h2,h3{margin:0}p{text-wrap:pretty}h1{font-family:"Manrope",system-ui,sans-s
         <div id="palcoIni"></div>
       </section>
       <section class="bloco apoio" aria-labelledby="ultT">
-        <div class="sec-cab"><h2 id="ultT">Chegaram por último</h2><a class="link" href="#recentes">Ver todos</a></div>
+        <div class="sec-cab"><h2 id="ultT">Últimos recebidos</h2><a class="link" href="#recentes">Ver todos</a></div>
         <ul class="linhas compacta" id="ultimos"></ul>
       </section>
     </div>
   </div>
 
   <div class="painel" id="p-recentes">
-    <div class="cab"><div><h1>Chegaram por último</h1><p class="sub">Os processos mais novos primeiro. Toque em um para ver o detalhe.</p></div><a class="link" href="#setores">Abrir quadro de setores</a></div>
+    <div class="cab"><div><h1>Últimos recebidos</h1><p class="sub">Processos recebidos hoje, do mais novo ao mais antigo. Selecione um para abrir o detalhe.</p></div><a class="link" href="#setores">Abrir quadro de setores</a></div>
     <ul class="linhas" id="recentes"></ul>
   </div>
 
   <div class="painel" id="p-pendencias">
-    <div class="cab"><div><h1>Precisam de atenção</h1><p class="sub" id="pendSub"></p></div></div>
+    <div class="cab"><div><h1>Processos com pendência</h1><p class="sub" id="pendSub"></p></div></div>
     <div id="pendGrupos"></div>
   </div>
 
@@ -287,7 +287,7 @@ p,h1,h2,h3{margin:0}p{text-wrap:pretty}h1{font-family:"Manrope",system-ui,sans-s
     <div class="situ kpis-a" id="situ"></div>
     <div class="g-ind">
       <section class="bloco" aria-labelledby="h-graf"><div class="sec-cab"><h2 id="h-graf">Entradas por hora</h2><span class="graf-d"><span class="sub" id="grafSub">últimas 6 horas</span><button class="link" type="button" id="grafTodos" hidden>Ver todos</button></span></div><div class="fig"><svg id="graf" role="img" aria-label="Processos recebidos por hora"></svg></div></section>
-      <section class="bloco" aria-labelledby="h-dist"><div class="sec-cab"><h2 id="h-dist">Por setor</h2><span class="sub">Toque em um setor para vê-lo no gráfico</span></div><div class="pilha" id="pilha" role="img" aria-label="Processos por setor"></div><ul class="leg" id="leg"></ul></section>
+      <section class="bloco" aria-labelledby="h-dist"><div class="sec-cab"><h2 id="h-dist">Por setor</h2><span class="sub">Selecione um setor para filtrar o gráfico</span></div><div class="pilha" id="pilha" role="img" aria-label="Processos por setor"></div><ul class="leg" id="leg"></ul></section>
     </div>
     </div>
 </section>
@@ -400,7 +400,7 @@ details.tec .sub{font-size:13px;font-weight:600}
     <div class="form-w">
     <form id="formTri" novalidate>
       <section class="etp" data-etp="1" aria-labelledby="h-etp1">
-        <h2 id="h-etp1">Sobre o processo</h2><p class="dica">Comece por um exemplo pronto ou preencha você mesmo.</p>
+        <h2 id="h-etp1">Sobre o processo</h2><p class="dica">Use um dos exemplos ou preencha os campos.</p>
         <div class="campo"><span class="rot">Exemplos prontos</span><div class="chips" id="chips" role="group" aria-label="Exemplos"></div></div>
         <div class="campos-2">
           <div class="campo"><label class="rot" for="fTitulo">Título</label><input id="fTitulo" autocomplete="off" placeholder="Ex.: Pedido de restituição de ICMS"><p class="erro" id="fTituloErr" hidden></p></div>
@@ -499,7 +499,7 @@ kbd{font:700 12px/1.4 inherit;padding:1px 6px;border-radius:6px;border:1px solid
 @media(max-width:600px){.quadro{grid-auto-columns:82%}}
 </style>
 <section class="tela" id="t-setores">
-  <div class="cab" style="margin-bottom:24px"><div><h1>Quadro de setores</h1><p class="sub">Arraste um cartão para outro setor ou toque nele para agir.</p></div><button class="btn pri" type="button" data-ir="triagem">Triar processo</button></div>
+  <div class="cab" style="margin-bottom:24px"><div><h1>Quadro de setores</h1><p class="sub">Arraste um cartão para outro setor ou selecione-o para ver as ações.</p></div><button class="btn pri" type="button" data-ir="triagem">Triar processo</button></div>
   <div class="linha-f"><div class="sit-w" id="sitW"><div class="seg-f" role="group" aria-label="Situação">
     <button type="button" data-f="todos" aria-pressed="true">Todos <span class="n" data-nf="todos"></span></button>
     <button type="button" data-f="enc" aria-pressed="false">Encaminhados <span class="n" data-nf="enc"></span></button>
@@ -564,7 +564,7 @@ kbd{font:700 12px/1.4 inherit;padding:1px 6px;border-radius:6px;border:1px solid
 <section class="tela" id="t-consulta">
   <div class="cons">
     <div class="cons-top">
-      <div class="cons-hero"><h1>Acompanhe seu processo</h1><p class="sub">A tela do contribuinte: o andamento e o que falta, sem precisar ligar para a SEFAZ.</p></div>
+      <div class="cons-hero"><h1>Acompanhe seu processo</h1><p class="sub">Informe o número do protocolo para ver a situação do processo e os documentos pendentes.</p></div>
       <div><form class="busca-l" id="formCons"><label class="sr" for="cNum">Número do processo</label><input id="cNum" placeholder="SEFAZ-2026-00001" autocomplete="off"><button class="btn pri" type="submit">Consultar</button></form>
       <div class="sug" id="sug"></div></div>
     </div>
@@ -610,10 +610,10 @@ input[type=range]{padding:0;border:0;background:none;accent-color:var(--pri);hei
     <div id="feedA"></div>
   </div>
   <div class="painel" id="p-regras">
-    <div class="cab"><div><h1>Regras da triagem</h1><p class="sub">Ajuste sem mexer no código. As mudanças valem para as próximas triagens.</p></div><span class="ficticio">setores e regras de exemplo</span></div>
+    <div class="cab"><div><h1>Regras da triagem</h1><p class="sub">As mudanças valem para as próximas triagens desta sessão. Processos já classificados não são reavaliados.</p></div><span class="ficticio">setores e regras de exemplo</span></div>
     <h2 style="margin-bottom:16px">Parâmetros</h2>
     <div class="cfg">
-      <div><label class="rot" for="rConf">Confiança mínima para encaminhar sozinho</label><output id="oConf" for="rConf">60%</output><input type="range" id="rConf" min="30" max="95" step="5" value="60"><p class="dica">Abaixo disso, o processo vai para revisão humana.</p><p class="prev" id="prevConf"></p></div>
+      <div><label class="rot" for="rConf">Confiança mínima para encaminhamento automático</label><output id="oConf" for="rConf">60%</output><input type="range" id="rConf" min="30" max="95" step="5" value="60"><p class="dica">Abaixo disso, o processo vai para revisão humana. O índice mede a parcela das palavras-chave encontradas que aponta para o setor sugerido; não é uma probabilidade de acerto.</p><p class="prev" id="prevConf"></p></div>
       <div><label class="rot" for="rValor">Valor que aumenta a prioridade</label><output id="oValor" for="rValor">R$ 100.000</output><input type="range" id="rValor" min="10000" max="500000" step="10000" value="100000"><p class="dica">Processos com valor igual ou maior sobem de prioridade.</p><p class="prev" id="prevValor"></p></div>
     </div>
     <h2 class="sec" style="margin-bottom:16px">Palavras-chave por setor</h2>
@@ -679,7 +679,7 @@ input[type=range]{padding:0;border:0;background:none;accent-color:var(--pri);hei
 </section>
 <section class="tela" id="t-senha">
   <div class="auth-w"><div class="auth-lado"><b>Como a triagem funciona</b><ol><li>O requerimento chega ao API Center pela rota de processos.</li><li>As palavras-chave do texto apontam o setor e a confiança.</li><li>Abaixo da confiança mínima, um servidor escolhe o setor.</li><li>Cada decisão fica registrada na auditoria.</li></ol></div><div class="auth">
-    <h1>Esqueci a senha</h1><p class="sub">Informe seu e-mail e enviaremos um link para criar uma senha nova.</p>
+    <h1>Esqueci a senha</h1><p class="sub">Informe o e-mail da conta para pedir uma senha nova.</p>
     <form id="formSenha" novalidate>
       <div class="campo"><label class="rot" for="sEmail">E-mail</label><input id="sEmail" type="email" autocomplete="email" placeholder="nome@sefaz.se.gov.br"><p class="erro" id="sEmailErr" hidden></p></div>
       <button class="btn pri" type="submit">Enviar link</button>
@@ -834,15 +834,15 @@ try { const t = localStorage.getItem("tema"); if (t==="dark" || t==="light") doc
 {
 /* ================= Regras e dados (fictícios) ================= */
 const SETORES = {
-  administrativo:{nome:"Administrativo",curto:"Administrativo",cor:"adm",ic:"i-pessoa",palavras:["servidor","ferias","licenca","ponto","rh","recursos humanos","aposentadoria","progressao","diaria","lotacao","frequencia"],documentos:["Requerimento assinado","Documento de identificação","Matrícula do servidor"]},
-  compras:{nome:"Compras e Contratos",curto:"Compras",cor:"com",ic:"i-carrinho",palavras:["licitacao","contrato","compra","fornecedor","pregao","aditivo","dispensa","edital","ata de registro","empenho"],documentos:["Requerimento assinado","Termo de referência","Orçamento / cotação"]},
-  fiscal:{nome:"Fiscal / Tributário",curto:"Fiscal",cor:"fis",ic:"i-moeda",palavras:["icms","ipva","itcmd","debito","tributo","restituicao","auto de infracao","parcelamento","multa","imposto","substituicao tributaria"],documentos:["Requerimento assinado","Documento de identificação","Comprovante de pagamento ou guia"]},
-  cadastro:{nome:"Cadastro de Contribuintes",curto:"Cadastro",cor:"cad",ic:"i-predio",palavras:["inscricao estadual","cnpj","alteracao cadastral","baixa","cadastro","endereco da empresa","socio","abertura de empresa","reativacao"],documentos:["Requerimento assinado","Contrato social","Cartão CNPJ"]}
+  administrativo:{nome:"Administrativo",curto:"Administrativo",cor:"adm",ic:"i-pessoa",palavras:["servidor","férias","licença","ponto","rh","recursos humanos","aposentadoria","progressão","diária","lotação","frequência"],documentos:["Requerimento assinado","Documento de identificação","Matrícula do servidor"]},
+  compras:{nome:"Compras e Contratos",curto:"Compras",cor:"com",ic:"i-carrinho",palavras:["licitação","contrato","compra","fornecedor","pregão","aditivo","dispensa","edital","ata de registro","empenho"],documentos:["Requerimento assinado","Termo de referência","Orçamento / cotação"]},
+  fiscal:{nome:"Fiscal / Tributário",curto:"Fiscal",cor:"fis",ic:"i-moeda",palavras:["icms","ipva","itcmd","débito","tributo","restituição","auto de infração","parcelamento","multa","imposto","substituição tributária"],documentos:["Requerimento assinado","Documento de identificação","Comprovante de pagamento ou guia"]},
+  cadastro:{nome:"Cadastro de Contribuintes",curto:"Cadastro",cor:"cad",ic:"i-predio",palavras:["inscrição estadual","cnpj","alteração cadastral","baixa","cadastro","endereço da empresa","sócio","abertura de empresa","reativação"],documentos:["Requerimento assinado","Contrato social","Cartão CNPJ"]}
 };
 const ORDEM = Object.keys(SETORES);
 const REV = {nome:"Revisão humana",curto:"Revisão",cor:"rev",ic:"i-duvida"};
 const COLUNAS = [["revisao",REV],...Object.entries(SETORES)];
-const URG = [["liminar",3],["mandado de seguranca",3],["decisao judicial",3],["urgente",2],["bloqueio",2],["prazo",1],["vencimento",1]];
+const URG = [["liminar",3],["mandado de segurança",3],["decisão judicial",3],["urgente",2],["bloqueio",2],["prazo",1],["vencimento",1]];
 const cfg = {min:.6, valor:100000};
 const TODOS_DOCS = [...new Set(Object.values(SETORES).flatMap(s=>s.documentos))];
 const ORD = {Alta:0,"Média":1,Normal:2};
@@ -910,13 +910,13 @@ const emailOk = v => /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v);
 function triar(titulo, texto){
   const t = norm(titulo + "\n" + texto);
   const pts = {}, achadas = {};
-  for (const [id,s] of Object.entries(SETORES)){ achadas[id] = s.palavras.filter(p=>contem(t,p)); pts[id] = achadas[id].length; }
+  for (const [id,s] of Object.entries(SETORES)){ achadas[id] = s.palavras.filter(p=>contem(t,norm(p))); pts[id] = achadas[id].length; }
   const total = Object.values(pts).reduce((a,b)=>a+b,0);
   const [melhor,max] = Object.entries(pts).sort((a,b)=>b[1]-a[1])[0];
   const conf = total ? max/total : 0;
   const revisao = total===0 || conf < cfg.min;
   let p = 0; const motivos = [];
-  for (const [w,peso] of URG) if (contem(t,w)) { p += peso; motivos.push(`menciona “${w}”`); }
+  for (const [w,peso] of URG) if (contem(t,norm(w))) { p += peso; motivos.push(`menciona "${w}"`); }
   const vals = [...(titulo+" "+texto).matchAll(/R\$\s?([\d.]+(?:,\d{2})?)/gi)].map(m=>Number(m[1].replace(/\./g,"").replace(",",".")));
   const valor = vals.length ? Math.max(...vals) : null;
   if (valor && valor >= cfg.valor){ p += 2; motivos.push(`valor alto (${brl(valor)})`); }
@@ -943,7 +943,7 @@ function criar(e, quando = new Date()){
   if (faltando(p).length) p.hist.push({quando, txt:"Aguardando documentos do interessado"});
   else if (p.setor) p.hist.push({quando, txt:`Encaminhado ao setor ${SETORES[p.setor].nome}`});
   processos.push(p);
-  log("TRIAGEM", p, p.setor ? `Foi para <b>${esc(meta(p).nome)}</b> com ${p.conf}% de confiança, prioridade ${p.prio.toLowerCase()}.` : `Ficou para <b>revisão humana</b>: ${p.conf ? `só ${p.conf}% de confiança` : "nenhuma palavra-chave reconhecida"}, prioridade ${p.prio.toLowerCase()}.`, quando);
+  log("TRIAGEM", p, p.setor ? `Encaminhado para <b>${esc(meta(p).nome)}</b> com índice de confiança de ${p.conf}% e prioridade ${p.prio.toLowerCase()}.` : `Enviado para <b>revisão humana</b>: ${p.conf ? `índice de confiança de ${p.conf}%, abaixo do mínimo` : "nenhuma palavra-chave reconhecida"}; prioridade ${p.prio.toLowerCase()}.`, quando);
   return p;
 }
 const foto = ps => ps.map(p=>({p, s:{setor:p.setor,revisao:p.revisao,corrigido:p.corrigido,concluido:p.concluido,docs:[...p.docs],hist:p.hist.length}}));
@@ -1020,18 +1020,18 @@ function rInicio(){
   const qst = st => abertos.filter(p=>statusDe(p)===st).length;
   $("kTot").textContent = n; $("kEnc").textContent = qst("Encaminhado"); $("kPen").textContent = qst("Pendente de documentos"); $("kRev").textContent = qst("Aguardando revisão humana");
   $("ultimos").innerHTML = processos.slice(-5).reverse().map(p=>linhaProc(p)).join("");
-  $("iniSub").textContent = `${hoje[0].toUpperCase()+hoje.slice(1)}. ${rev ? `${pl(rev,"espera","esperam")} uma pessoa decidir o setor.` : "Nenhum esperando revisão humana."}`;
+  $("iniSub").textContent = `${hoje[0].toUpperCase()+hoje.slice(1)}. ${rev ? `${pl(rev,"processo aguarda","processos aguardam")} revisão humana para definir o setor.` : "Nenhum processo aguardando revisão humana."}`;
   const cnt = st => abertos.filter(p=>statusDe(p)===st).length;
   $("rzTot").textContent = n; $("rzAb").textContent = abertos.length;
   $("rzEnc").textContent = cnt("Encaminhado"); $("rzPen").textContent = cnt("Pendente de documentos"); $("rzRev").textContent = cnt("Aguardando revisão humana");
   const ult = processos.at(-1);
-  $("ultimo").innerHTML = ult ? `Último a chegar: <b>${esc(ult.titulo)}</b>, protocolo ${esc(ult.numero)}, foi para ${esc(meta(ult).nome)}${ult.setor ? ` com ${ult.conf}% de confiança` : ""}.` : "";
+  $("ultimo").innerHTML = ult ? `Último a chegar: <b>${esc(ult.titulo)}</b>, protocolo ${esc(ult.numero)}, foi para ${esc(meta(ult).nome)}${ult.setor ? `, com índice de confiança de ${ult.conf}%` : ""}.` : "";
   $("recentes").innerHTML = processos.slice(-12).reverse().map(p=>linhaProc(p)).join("");
   novoFeed = null;
   const a = atencao(), tot = totalAtencao();
   $("nPend").textContent = tot;
-  $("pendSub").textContent = tot ? `${pl(tot,"processo pede","processos pedem")} uma ação. Comece pelos de prioridade alta.` : "Nada pendente. Tudo em dia.";
-  const grupos = [["Prioridade alta","a-alta","i-alerta",a.alta,p=>`, ${statusDe(p).toLowerCase()}`],["Esperando revisão humana","a-rev","i-duvida",a.rev,()=>""],["Faltando documentos","a-pen","i-doc",a.docs,p=>`, falta ${faltando(p).join(", ")}`]];
+  $("pendSub").textContent = tot ? `${pl(tot,"processo aguarda","processos aguardam")} uma ação. Os de prioridade alta aparecem primeiro.` : "Nenhum processo pendente.";
+  const grupos = [["Prioridade alta","a-alta","i-alerta",a.alta,p=>`, ${statusDe(p).toLowerCase()}`],["Aguardando revisão humana","a-rev","i-duvida",a.rev,()=>""],["Documentos pendentes","a-pen","i-doc",a.docs,p=>`, falta ${faltando(p).join(", ")}`]];
   $("pendGrupos").innerHTML = grupos.map(([t,cls,ic,ps,ex])=>`<section class="grupo"><h2>${t}<span class="n">${ps.length}</span></h2>${ps.length ? `<ul class="linhas">${ps.map(p=>linhaProc(p, ex(p))).join("")}</ul>` : `<p class="vazio-txt">Nenhum agora.</p>`}</section>`).join("");
   $("pilha").innerHTML = COLUNAS.map(([id,m])=>{ const q = processos.filter(p=>id==="revisao"?!p.setor:p.setor===id).length; return q ? `<i class="c-${m.cor}" data-gset="${id}" style="flex-grow:${q}" title="${esc(m.nome)}: ${q}"></i>` : ""; }).join("");
   $("leg").innerHTML = COLUNAS.map(([id,m])=>{ const q = processos.filter(p=>id==="revisao"?!p.setor:p.setor===id).length; return `<li><button type="button" class="leg-b c-${m.cor}" data-gset="${id}" aria-pressed="false"><i class="pt"></i><span>${esc(m.nome)}</span><b>${q}</b><span>${n?Math.round(q/n*100):0}%</span></button></li>`; }).join("");
@@ -1105,7 +1105,7 @@ function rVivo(){
   b.disabled = !fila.length;
   const on = aoVivo && fila.length;
   tag.classList.toggle("on", !!on);
-  tag.lastElementChild.textContent = !fila.length ? "Fila em dia" : on ? "Recebendo" : "Pausado";
+  tag.lastElementChild.textContent = !fila.length ? "Sem novas entradas" : on ? "Recebendo" : "Pausado";
 }
 function agendar(){
   clearTimeout(timerVivo); rVivo();
@@ -1131,7 +1131,7 @@ $("chips").addEventListener("click", ev=>{
   $("fTitulo").value = e.t; $("fInteressado").value = e.i; $("fTexto").value = e.x;
   document.querySelectorAll("#fDocs input").forEach(x=>x.checked = e.d.includes(x.value));
   erroCampo("fTitulo",""); erroCampo("fTexto","");
-  avisar(`Exemplo “${e.r}” preenchido nas etapas. Confira e continue.`);
+  avisar(`Exemplo "${e.r}" preenchido nas etapas. Confira antes de continuar.`);
 });
 let etapa = 1, maxEtapa = 1;
 function irEtapa(n, semFoco){
@@ -1182,7 +1182,7 @@ $("formTri").addEventListener("submit", async ev=>{
 $("btnOutro").addEventListener("click", ()=>{ $("formTri").reset(); document.querySelectorAll("#chips .chip").forEach(x=>x.setAttribute("aria-pressed","false")); maxEtapa = 1; etapaTri(1); irEtapa(1); });
 function mostrarResultado(p){
   const m = meta(p), fal = faltando(p), st = statusDe(p);
-  $("triTit").textContent = p.setor ? `Foi para ${m.nome}` : "Ficou para revisão humana";
+  $("triTit").textContent = p.setor ? `Encaminhado para ${m.nome}` : "Enviado para revisão humana";
   const pedido = {titulo:p.titulo, interessado:p.interessado, documentos:p.docs};
   const resposta = {numero:p.numero,status:st,setor:m.nome,confianca:p.conf,palavras:p.palavras,prioridade:p.prio,documentosFaltando:fal};
   $("resTri").innerHTML = `
@@ -1219,7 +1219,7 @@ function rQuadro(){
   const ativos = Object.keys(filtros).filter(k=>filtros[k]);
   
   $("faixa").hidden = !ativos.length && !q;
-  $("faixa").innerHTML = `Filtrando: <b>${[...ativos.map(k=>NOMES_F[k]), ...(q ? [`“${esc($("qBusca").value)}”`] : [])].join(", ")}</b><button class="link" type="button" id="limpar">Limpar filtros</button>`;
+  $("faixa").innerHTML = `Filtrando: <b>${[...ativos.map(k=>NOMES_F[k]), ...(q ? [`"${esc($("qBusca").value)}"`] : [])].join(", ")}</b><button class="link" type="button" id="limpar">Limpar filtros</button>`;
   $("quadro").classList.toggle("selecionando", sel.size>0);
   $("quadro").innerHTML = COLUNAS.map(([id,m])=>{
     const ps = processos.filter(p=>(id==="revisao" ? !p.setor : p.setor===id)
@@ -1301,7 +1301,7 @@ function rFolha(p){
       <div class="f-sec f-linha">${tagSt(p)}${tagPrio(p.prio, true)}<span class="sub" style="font-size:14px">entrou às ${hora(p.criado)}</span></div>
       <div class="f-sec"><span class="rot">${p.setor ? "Setor responsável" : "Para qual setor vai? Escolha abaixo"}${p.setor ? "" : ajuda("rev")}</span>${p.setor ? "" : ajudaTxt("rev")}
         <div class="seg">${ORDEM.map((id,i)=>{ const s = SETORES[id]; return `<button type="button" class="c-${s.cor}" data-mover="${id}" aria-pressed="${p.setor===id}" ${p.concluido?"disabled":""}>${ico(s.ic)}${esc(s.nome)}<kbd>${i+1}</kbd></button>`; }).join("")}</div>
-        <p class="sub" style="margin-top:10px;font-size:14px">${p.corrigido ? "Setor escolhido por um servidor." : p.setor ? `Escolhido pela triagem com ${p.conf}% de confiança.` : `A triagem ficou com ${p.conf}% de confiança${p.sugestao ? ` e sugeriu ${esc(SETORES[p.sugestao].nome)}` : ""}.`}</p></div>
+        <p class="sub" style="margin-top:10px;font-size:14px">${p.corrigido ? "Setor escolhido por um servidor." : p.setor ? `Escolhido pela triagem, com índice de confiança de ${p.conf}%.` : `A triagem chegou a um índice de confiança de ${p.conf}%${p.sugestao ? ` e sugeriu ${esc(SETORES[p.sugestao].nome)}` : ""}.`}</p></div>
       ${p.setor ? `<div class="f-sec"><span class="rot">Documentos: toque para marcar como recebido</span><div class="dbtns">${SETORES[p.setor].documentos.map(d=>`<button type="button" class="dbtn" data-doc="${esc(d)}" aria-pressed="${!fal.includes(d)}" ${p.concluido?"disabled":""}><span class="cx">${ico("i-check")}</span>${esc(d)}</button>`).join("")}</div></div>` : ""}
       <div class="f-sec"><span class="rot">Interessado</span><p>${esc(p.interessado)}</p></div>
       <div class="f-sec"><span class="rot">Requerimento</span><p class="f-txt">${esc(p.texto)}</p></div>
@@ -1347,7 +1347,7 @@ $("veu").addEventListener("click", fechar);
 
 /* ================= Consulta ================= */
 $("formCons").addEventListener("submit", e=>{ e.preventDefault(); rConsulta($("cNum").value); });
-const COMO = [["Recebido","O requerimento chega ao API Center e ganha um número de protocolo."],["Triado","A triagem identifica o setor responsável pelo assunto."],["Documentos","Se faltar algum documento, você envia por aqui mesmo."],["No setor","O setor responsável analisa o pedido."],["Concluído","O processo é finalizado e o histórico continua disponível."]];
+const COMO = [["Recebido","O requerimento chega ao API Center e ganha um número de protocolo."],["Triado","A triagem sugere o setor responsável pelo assunto. Em caso de dúvida, um servidor decide."],["Documentos","Se faltar algum documento, você envia por aqui mesmo."],["No setor","O setor responsável analisa o pedido."],["Concluído","O processo é finalizado e o histórico continua disponível."]];
 function rConsVazio(){
   $("resCons").innerHTML = `<div class="cons-res"><div><p class="hist-t">Como seu processo anda</p><ol class="como">${COMO.map(([n,d],i)=>`<li><span>${i+1}</span><div><b>${n}</b><p>${d}</p></div></li>`).join("")}</ol></div>
     <div class="cons-hist"><p class="hist-t">Protocolos para testar <span class="ficticio">(fictícios)</span></p><ul class="linhas linhas-c">${processos.slice(-6).reverse().map(p=>`<li><button type="button" class="lr lr-c" data-cons="${esc(p.numero)}"><span><b>${esc(p.titulo)}</b><small><span>${esc(p.numero)}</span></small></span>${tagSt(p)}${ico("i-chev").replace('class="ic"','class="ic ch"')}</button></li>`).join("")}</ul></div></div>`;
@@ -1383,7 +1383,7 @@ $("upl").addEventListener("change", ()=>{
 $("fAcao").innerHTML = `<button class="chip" type="button" data-ac="" aria-pressed="true">Todas</button>` + Object.entries({TRIAGEM:"Triagens",REENCAMINHAMENTO:"Reencaminhamentos",DOCUMENTOS:"Documentos",CONCLUSAO:"Conclusões",REGRA:"Regras",DESFEITO:"Desfeitas",CONTA:"Contas"}).map(([k,v])=>`<button class="chip" type="button" data-ac="${k}" aria-pressed="false">${v}</button>`).join("");
 $("fAcao").addEventListener("click", e=>{ const b = e.target.closest("[data-ac]"); if (!b) return; filtroAcao = b.dataset.ac; document.querySelectorAll("#fAcao .chip").forEach(x=>x.setAttribute("aria-pressed", x===b)); rAud(); });
 function rAud(){
-  $("audSub").textContent = `${pl(auditoria.length,"registro","registros")} hoje. Toda decisão, automática ou de uma pessoa, fica aqui.`;
+  $("audSub").textContent = `${pl(auditoria.length,"registro","registros")} hoje. Toda decisão, automática ou humana, fica registrada aqui.`;
   const grupos = [];
   auditoria.filter(a=>!filtroAcao || a.acao===filtroAcao).forEach(a=>{ const h = a.quando.getHours(), g = grupos.at(-1); if (g && g.h===h) g.itens.push(a); else grupos.push({h, itens:[a]}); });
   const linhaEv = a => { const p = a.num ? processos.find(x=>x.numero===a.num) : null;
@@ -1404,7 +1404,7 @@ function rPrevia(){
   const n = processos.length;
   const nc = processos.filter(p=>p.conf/100 < cfg.min).length;
   const nv = processos.filter(p=>p.valor && p.valor >= cfg.valor).length;
-  $("prevConf").textContent = `Com ${Math.round(cfg.min*100)}%, ${nc} dos ${n} processos de hoje teriam ido para revisão humana.`;
+  $("prevConf").textContent = `Com ${Math.round(cfg.min*100)}%, ${nc} dos ${n} processos de hoje ${nc===1?"teria ido":"teriam ido"} para revisão humana.`;
   $("prevValor").textContent = `Com ${brl(cfg.valor)}, ${pl(nv,"processo","processos")} de hoje ${nv===1?"subiria":"subiriam"} de prioridade pelo valor.`;
 }
 $("segSet").addEventListener("click", e=>{ const b = e.target.closest("[data-rset]"); if (!b) return; setorRegra = b.dataset.rset; rRegras(); });
@@ -1412,14 +1412,14 @@ $("regSetor").addEventListener("click", e=>{
   const b = e.target.closest("[data-rm]"); if (!b) return;
   const [id,i] = b.dataset.rm.split(":"), idx = Number(i), s = SETORES[id]; const w = s.palavras.splice(idx,1)[0];
   log("REGRA", null, `Removida a palavra <b>${esc(w)}</b> de ${esc(s.nome)}.`); rRegras(); rAud(); rPrevia();
-  avisar(`Palavra “${w}” removida.`, ()=>{ s.palavras.splice(idx,0,w); log("DESFEITO", null, `Palavra <b>${esc(w)}</b> voltou para ${esc(s.nome)}.`); rRegras(); rAud(); avisar("Ação desfeita."); });
+  avisar(`Palavra "${w}" removida.`, ()=>{ s.palavras.splice(idx,0,w); log("DESFEITO", null, `Palavra <b>${esc(w)}</b> voltou para ${esc(s.nome)}.`); rRegras(); rAud(); avisar("Ação desfeita."); });
 });
 $("regSetor").addEventListener("submit", e=>{
   e.preventDefault(); const f = e.target.closest("[data-add]"); const inp = f.querySelector("input");
-  const w = norm(inp.value).trim(), s = SETORES[f.dataset.add];
-  if (!w || s.palavras.includes(w)) { inp.focus(); return; }
+  const w = inp.value.trim().toLowerCase().replace(/\s+/g," "), s = SETORES[f.dataset.add];
+  if (!w || s.palavras.some(x=>norm(x)===norm(w))) { inp.focus(); return; }
   s.palavras.push(w); log("REGRA", null, `Adicionada a palavra <b>${esc(w)}</b> em ${esc(s.nome)}.`); rRegras(); rAud();
-  avisar(`Palavra “${w}” adicionada.`, ()=>{ s.palavras = s.palavras.filter(x=>x!==w); log("DESFEITO", null, `Palavra <b>${esc(w)}</b> retirada de ${esc(s.nome)}.`); rRegras(); rAud(); avisar("Ação desfeita."); });
+  avisar(`Palavra "${w}" adicionada.`, ()=>{ s.palavras = s.palavras.filter(x=>x!==w); log("DESFEITO", null, `Palavra <b>${esc(w)}</b> retirada de ${esc(s.nome)}.`); rRegras(); rAud(); avisar("Ação desfeita."); });
   $("regSetor").querySelector(".add input")?.focus();
 });
 let tRegra;
@@ -1494,7 +1494,7 @@ $("formSenha").addEventListener("submit", e=>{
   const em = $("sEmail").value.trim();
   if (!erroCampo("sEmail", !emailOk(em) ? "Informe o e-mail da sua conta." : "")) return;
   $("senhaOk").hidden = false;
-  $("senhaOk").innerHTML = `<b>Verifique seu e-mail</b>Se existir uma conta com ${esc(em)}, você vai receber um link para criar uma senha nova. O link vale por 30 minutos.`;
+  $("senhaOk").innerHTML = `<b>Verifique seu e-mail</b>Se existir uma conta com ${esc(em)}, receberia um link para criar uma senha nova. Nesta demonstração nenhum e-mail é enviado.`;
   $("formSenha").hidden = true;
 });
 
